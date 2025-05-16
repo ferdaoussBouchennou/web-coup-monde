@@ -171,7 +171,7 @@ if (document.getElementById('match-title')) {
         // SVG hover -> highlight label
         svgElem.addEventListener('mouseenter', function() {
             label.classList.add('active');
-            svgElem.setAttribute('stroke', '#1976d2');
+            svgElem.setAttribute('stroke', '#006233');
             svgElem.setAttribute('stroke-width', '4');
         });
         svgElem.addEventListener('mouseleave', function() {
@@ -185,7 +185,7 @@ if (document.getElementById('match-title')) {
         // Label hover -> highlight SVG
         label.addEventListener('mouseenter', function() {
             label.classList.add('active');
-            svgElem.setAttribute('stroke', '#1976d2');
+            svgElem.setAttribute('stroke', '#006233');
             svgElem.setAttribute('stroke-width', '4');
         });
         label.addEventListener('mouseleave', function() {

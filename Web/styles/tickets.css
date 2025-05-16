@@ -502,7 +502,7 @@ svg path {
 svg path:hover,
 svg path.active,
 svg path[data-selected="true"] {
-    stroke: #19d238 !important;
+    stroke: #099c22 !important;
     stroke-width: 4 !important;
     filter: brightness(1.1);
 }
