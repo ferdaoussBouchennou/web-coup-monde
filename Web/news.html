@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CAN 2025 - Actualités</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <link href="styles/news.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+      <div class="container">
+        <a class="navbar-brand" href="#">
+          <img  src="images/logo_can.png" alt="Logo CAF" height="50"  />
+          CAN 2025
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="home.html"
+                ><i class="fas fa-home me-1"></i> Accueil</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="teams-groups.html"
+                ><i class="fas fa-users me-1"></i> Équipes</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" href="news.html"
+                ><i class="fas fa-newspaper me-1"></i> Actualités</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="venues.html"
+                ><i class="fas fa-stadium me-1"></i> Stades</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="tickets.html"
+                ><i class="fas fa-ticket-alt me-1"></i> Billets</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+    <header>
+        <div class="overlay"></div>
+        <div class="container">
+            <div class="hero">
+                <h1>Coupe d'Afrique des Nations 2025</h1>
+                <p>Restez informé des dernières actualités de la CAN 2025 au Maroc</p>
+                <div class="date-badge">21 décembre 2025 - 18 janvier 2026</div>
+            </div>
+        </div>
+    </header>
+
+    <div class="page-title">
+        <div class="container">
+            <h2>Actualités de la CAN Maroc 2025</h2>
+        </div>
+    </div>
+
+    <div class="search-container">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-6 col-md-8 col-sm-10">
+                    <div class="search-box">
+                        <input type="text" id="news-search" class="form-control" placeholder="Rechercher des actualités...">
+                        <button class="search-btn">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                    <div id="search-results" class="search-results"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="categories-nav-container">
+        <div class="container my-5">
+            <div class="row mb-4">
+                <div class="col-12">
+                    <ul class="nav nav-pills justify-content-center mb-4" id="categories-tab" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="all-tab" data-bs-toggle="pill" data-bs-target="#all" type="button" role="tab">Toutes</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="results-tab" data-bs-toggle="pill" data-bs-target="#results" type="button" role="tab">Résultats</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="injuries-tab" data-bs-toggle="pill" data-bs-target="#injuries" type="button" role="tab">Blessures</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="incidents-tab" data-bs-toggle="pill" data-bs-target="#incidents" type="button" role="tab">Incidents</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="teams-tab" data-bs-toggle="pill" data-bs-target="#teams" type="button" role="tab">Équipes</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="transfers-tab" data-bs-toggle="pill" data-bs-target="#transfers" type="button" role="tab">Transferts</button>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="tab-content" id="categories-tabContent">
+                <!-- All News Tab -->
+                <div class="tab-pane fade show active" id="all" role="tabpanel">
+                    <div id="all-container" class="row"></div>
+                    <nav aria-label="Page navigation" class="mt-4">
+                        <ul class="pagination justify-content-center">
+                            <li class="page-item active"><a class="page-link" href="#" data-page="1">1</a></li>
+                            <li class="page-item"><a class="page-link" href="#" data-page="2">2</a></li>
+                        </ul>
+                    </nav>
+                </div>
+                
+                <!-- Results Tab -->
+                <div class="tab-pane fade" id="results" role="tabpanel">
+                    <div id="results-container" class="row"></div>
+                </div>
+                
+                <!-- Injuries Tab -->
+                <div class="tab-pane fade" id="injuries" role="tabpanel">
+                    <div id="injuries-container" class="row"></div>
+                </div>
+                
+                <!-- Incidents Tab -->
+                <div class="tab-pane fade" id="incidents" role="tabpanel">
+                    <div id="incidents-container" class="row"></div>
+                </div>
+                
+                <!-- Teams Tab -->
+                <div class="tab-pane fade" id="teams" role="tabpanel">
+                    <div id="teams-container" class="row"></div>
+                </div>
+                
+                <!-- Transfers Tab -->
+                <div class="tab-pane fade" id="transfers" role="tabpanel">
+                    <div id="transfers-container" class="row"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- News Details Section -->
+    <div id="news-details-container" class="container my-5 news-details-hidden">
+        <button class="btn btn-outline-secondary mb-4" onclick="hideNewsDetails()">
+            <i class="fas fa-arrow-left me-2"></i> Retour aux actualités
+        </button>
+        <div class="news-details-content"></div>
+    </div>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="row gy-4">
+          <div class="col-lg-4 col-md-6 text-center text-lg-start">
+            <img
+              src="https://upload.wikimedia.org/wikipedia/fr/thumb/0/0f/Conf%C3%A9d%C3%A9ration_Africaine_de_Football_logo.svg/1200px-Conf%C3%A9d%C3%A9ration_Africaine_de_Football_logo.svg.png"
+              alt="Logo CAN 2025"
+              class="footer-logo"
+            />
+            <p>Coupe d'Afrique des Nations 2025</p>
+            <div
+              class="social-icons d-flex justify-content-center justify-content-lg-start"
+            >
+              <a href=""><i class="fab fa-facebook"></i></a>
+              <a href=""><i class="fab fa-twitter"></i></a>
+              <a href=""><i class="fab fa-instagram"></i></a>
+              <a href=""><i class="fab fa-youtube"></i></a>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6">
+            <h5>Liens Rapides</h5>
+            <div class="footer-links">
+              <a href="home.html">Accueil</a>
+              <a href="teams-groups.html">Équipes</a>
+              <a href="news.html">Actualités</a>
+              <a href="teams-groups.html">Stades</a>
+              <a href="tickets.html">Billets</a>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-12">
+            <h5>Contact</h5>
+            <div class="footer-links">
+              <a href="#"
+                ><i class="fas fa-envelope me-2"></i> info@can2025.ma</a
+              >
+              <a href="#"
+                ><i class="fas fa-phone me-2"></i> +212 5 22 22 22 22</a
+              >
+              <a href="#"
+                ><i class="fas fa-map-marker-alt me-2"></i> Rabat, Maroc</a
+              >
+            </div>
+          </div>
+        </div>
+        <div class="copyright">
+          <p>
+            &copy; 2025 Coupe d'Afrique des Nations - Maroc. Tous droits
+            réservés.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="scripts/news.js"></script>
+</body>
+</html>

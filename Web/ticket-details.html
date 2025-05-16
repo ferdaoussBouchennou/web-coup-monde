@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <!-- Définition de l'encodage et du responsive -->
+    <meta charset="UTF-8"> <!-- Encodage UTF-8 pour supporter les caractères spéciaux -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Responsive -->
+    <title>Détails du Match & Réservation - CAN 2025</title> <!-- Titre de la page -->
+    <!-- Bootstrap CSS pour le style moderne et responsive -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome pour les icônes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts pour une belle police -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Fichier CSS personnalisé (à créer si besoin) -->
+    <link href="styles/tickets.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+      <div class="container">
+        <a class="navbar-brand" href="#">
+          <img  src="images/logo_can.png" alt="Logo CAF" height="50"  />
+          CAN 2025
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="home.html"
+                ><i class="fas fa-home me-1"></i> Accueil</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="teams-groups.html"
+                ><i class="fas fa-users me-1"></i> Équipes</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="news.html"
+                ><i class="fas fa-newspaper me-1"></i> Actualités</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="venues.html"
+                ><i class="fas fa-stadium me-1"></i> Stades</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" href="tickets.html"
+                ><i class="fas fa-ticket-alt me-1"></i> Billets</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+    <!-- Header (copied from teams-groups.html) -->
+    <header>
+        <div class="overlay"></div>
+        <div class="container">
+            <div class="hero">
+                <h1>Coupe d'Afrique des Nations 2025</h1>
+                <p>Réservez vos billets pour les matchs de la CAN Maroc 2025</p>
+                <div class="date-badge">21 décembre 2025 - 18 janvier 2026</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Title -->
+    <div class="page-title">
+        <div class="container">
+            <h2>Détails du Match & Réservation</h2>
+        </div>
+    </div>
+
+    <!-- Main Content: Match Details, Stadium Map, Tickets, Panier -->
+    <main class="container my-5">
+        <!-- Section d'information sur le match -->
+        <section class="mb-4">
+            <div class="card shadow-sm">
+                <div class="card-body d-flex flex-column flex-md-row align-items-center justify-content-between">
+                    <!-- Informations sur les équipes -->
+                    <div class="mb-3 mb-md-0">
+                        <h3 id="match-title">Maroc <i class="fas fa-futbol text-success"></i> Comores</h3> <!-- Titre du match -->
+                        <p class="mb-1"><i class="fas fa-calendar-alt me-2"></i><span id="match-date">21/12/2025</span></p> <!-- Date du match -->
+                        <p class="mb-0"><i class="fas fa-location-dot me-2"></i><span id="stadium-name">Stade de Rabat</span></p> <!-- Nom du stade -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section du plan du stade -->
+        <section class="mb-4 d-flex justify-content-center align-items-start gap-4" style="min-height: 480px;">
+            <!-- SVG Stadium Map (enlarged, left) -->
+            <div style="flex: 0 0 60%; max-width: 700px;">
+                <svg viewBox="0 0 740 460" width="100%" height="auto" style="max-width: 700px;">
+                    <!-- Outer Red Stands (Ticket Categories) -->
+                    <g>
+                        <!-- Tribune 2ème (bottom) -->
+                        <path id="tribune-2eme" d="M120,420 Q370,460 620,420 L700,340 Q370,400 40,340 Z" fill="#d32f2f" stroke="#fff" stroke-width="2"/>
+                        <!-- Latérale 2ème (top) -->
+                        <path id="laterale-2eme" d="M120,40 Q370,0 620,40 L700,120 Q370,60 40,120 Z" fill="#d32f2f" stroke="#fff" stroke-width="2"/>
+                        <!-- But 1ère (left) -->
+                        <path id="but-1ere" d="M40,120 Q0,230 40,340 L120,420 Q60,230 120,40 Z" fill="#d32f2f" stroke="#fff" stroke-width="2"/>
+                        <!-- But 2ème (right) -->
+                        <path id="but-2eme" d="M700,120 Q740,230 700,340 L620,420 Q680,230 620,40 Z" fill="#d32f2f" stroke="#fff" stroke-width="2"/>
+                    </g>
+                    <!-- Middle Blue Stands -->
+                    <g>
+                        <ellipse cx="370" cy="230" rx="270" ry="150" fill="#1e3a5c" stroke="#fff" stroke-width="2"/>
+                    </g>
+                    <!-- Inner Gray Stands -->
+                    <g>
+                        <ellipse cx="370" cy="230" rx="220" ry="110" fill="#bdbdbd" stroke="#fff" stroke-width="2"/>
+                    </g>
+                    <!-- Field -->
+                    <g>
+                        <rect x="170" y="110" width="400" height="240" fill="#388e3c" stroke="#fff" stroke-width="2"/>
+                        <!-- Field lines -->
+                        <rect x="170" y="110" width="400" height="240" fill="none" stroke="#fff" stroke-width="2"/>
+                        <line x1="370" y1="110" x2="370" y2="350" stroke="#fff" stroke-width="2"/>
+                        <ellipse cx="370" cy="230" rx="50" ry="50" fill="none" stroke="#fff" stroke-width="2"/>
+                        <ellipse cx="370" cy="230" rx="5" ry="5" fill="#fff"/>
+                    </g>
+                </svg>
+            </div>
+            <!-- Seat Categories  -->
+            <div style="flex: 0 0 300px;">
+                <form id="svg-ticket-categories" class="list-group">
+                    <label class="list-group-item d-flex justify-content-between align-items-center" data-section="tribune-2eme">
+                        <span>Section 1</span>
+                        <span class="fw-bold">200 MAD</span>
+                        <input type="radio" name="svgTicketType" value="Section 1" class="form-check-input ms-2">
+                    </label>
+                    <label class="list-group-item d-flex justify-content-between align-items-center" data-section="laterale-2eme">
+                        <span>Section 2</span>
+                        <span class="fw-bold">200 MAD</span>
+                        <input type="radio" name="svgTicketType" value="Section 2" class="form-check-input ms-2">
+                    </label>
+                    <label class="list-group-item d-flex justify-content-between align-items-center" data-section="but-1ere">
+                        <span>Section 3</span>
+                        <span class="fw-bold">150 MAD</span>
+                        <input type="radio" name="svgTicketType" value="Section 3" class="form-check-input ms-2">
+                    </label>
+                    <label class="list-group-item d-flex justify-content-between align-items-center" data-section="but-2eme">
+                        <span>Section 4</span>
+                        <span class="fw-bold">150 MAD</span>
+                        <input type="radio" name="svgTicketType" value="Section 4" class="form-check-input ms-2">
+                    </label>
+                </form>
+            </div>
+        </section>
+
+        <!-- Section du panier -->
+        <section class="mb-5">
+            <h4 class="mb-3">Votre panier</h4> <!-- Titre du panier -->
+            <div id="panier" class="card p-3 bg-light">
+                <!-- Les billets sélectionnés s'afficheront ici -->
+                <div id="empty-cart-msg" class="text-muted">Aucun billet sélectionné pour l'instant.</div>
+                <ul id="cart-list" class="list-group mb-2"></ul>
+                <div id="cart-total" class="fw-bold"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer (copied from teams-groups.html) -->
+    <footer class="footer">
+      <div class="container">
+        <div class="row gy-4">
+          <div class="col-lg-4 col-md-6 text-center text-lg-start">
+            <img
+              src="https://upload.wikimedia.org/wikipedia/fr/thumb/0/0f/Conf%C3%A9d%C3%A9ration_Africaine_de_Football_logo.svg/1200px-Conf%C3%A9d%C3%A9ration_Africaine_de_Football_logo.svg.png"
+              alt="Logo CAN 2025"
+              class="footer-logo"
+            />
+            <p>Coupe d'Afrique des Nations 2025</p>
+            <div
+              class="social-icons d-flex justify-content-center justify-content-lg-start"
+            >
+              <a href="#"><i class="fab fa-facebook"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6">
+            <h5>Liens Rapides</h5>
+            <div class="footer-links">
+              <a href="home.html">Accueil</a>
+              <a href="teams-groups.html">Équipes</a>
+              <a href="news.html">Actualités</a>
+              <a href="teams-groups.html">Stades</a>
+              <a href="tickets.html">Billets</a>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-12">
+            <h5>Contact</h5>
+            <div class="footer-links">
+              <a href="#"
+                ><i class="fas fa-envelope me-2"></i> info@can2025.ma</a
+              >
+              <a href="#"
+                ><i class="fas fa-phone me-2"></i> +212 5 22 22 22 22</a
+              >
+              <a href="#"
+                ><i class="fas fa-map-marker-alt me-2"></i> Rabat, Maroc</a
+              >
+            </div>
+          </div>
+        </div>
+        <div class="copyright">
+          <p>
+            &copy; 2025 Coupe d'Afrique des Nations - Maroc. Tous droits
+            réservés.
+          </p>
+        </div>
+      </div>
+    </footer>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS for tickets page -->
+    <script src="scripts/tickets.js"></script>
+</body>
+</html>

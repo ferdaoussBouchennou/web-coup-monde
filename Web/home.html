@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CAN 2025 - Accueil</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link href="styles/style.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="scripts/fichier.js" defer></script>
+  </head>
+  <body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+      <div class="container">
+        <a class="navbar-brand" href="#">
+          <img  src="images/logo_can.png" alt="Logo CAF" height="50"  />
+          CAN 2025
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link active" href="home.html"
+                ><i class="fas fa-home me-1"></i> Accueil</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="teams-groups.html"
+                ><i class="fas fa-users me-1"></i> Équipes</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="news.html"
+                ><i class="fas fa-newspaper me-1"></i> Actualités</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="venues.html"
+                ><i class="fas fa-stadium me-1"></i> Stades</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="tickets.html"
+                ><i class="fas fa-ticket-alt me-1"></i> Billets</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header>
+      <div class="overlay"></div>
+      <div class="container">
+        <div class="hero">
+          <h1>Coupe d'Afrique des Nations 2025</h1>
+          <p>
+            La 35ème édition de la CAN se déroulera au Maroc du 21 décembre 2025
+            au 18 janvier 2026
+          </p>
+          <div class="date-badge">21 décembre 2025 - 18 janvier 2026</div>
+
+          <!-- Countdown Timer -->
+          <div class="countdown-container">
+            <h3>Temps restant avant le coup d'envoi:</h3>
+            <div class="countdown">
+              <div class="countdown-item">
+                <span id="days">00</span>
+                <div class="countdown-label">Jours</div>
+              </div>
+              <div class="countdown-item">
+                <span id="hours">00</span>
+                <div class="countdown-label">Heures</div>
+              </div>
+              <div class="countdown-item">
+                <span id="minutes">00</span>
+                <div class="countdown-label">Minutes</div>
+              </div>
+              <div class="countdown-item">
+                <span id="seconds">00</span>
+                <div class="countdown-label">Secondes</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Welcome Section -->
+    <section class="welcome-section">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-8 mx-auto text-center">
+            <h2 class="section-title">
+              Bienvenue sur le site officiel de la CAN 2025
+            </h2>
+            <p class="welcome-text">
+              La Coupe d'Afrique des Nations 2025, organisée par le Maroc,
+              promet d'être un événement footballistique inoubliable. 24 équipes
+              s'affronteront pour décrocher le titre suprême du football
+              africain. Ce site vous offre toutes les informations sur les
+              équipes, les matchs, les stades et bien plus encore.
+              Rejoignez-nous pour célébrer la passion du football et soutenir
+              votre équipe favorite dans cette compétition prestigieuse.
+            </p>
+            <p class="welcome-text">
+              Le Maroc, pays hôte, mettra tout en œuvre pour offrir une
+              organisation exemplaire et une ambiance festive dans ses stades
+              modernes. Préparez-vous à vivre un mois de football intense,
+              d'émotions fortes et de moments historiques.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- History Section -->
+    <section class="history-section">
+      <div class="container">
+        <h2 class="section-title text-center">Historique de la CAN</h2>
+        <div class="history-timeline">
+          <!-- Timeline Item 1 -->
+          <div class="timeline-item">
+            <div class="timeline-img">
+              <img
+                src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/1957_African_Cup_of_Nations.jpg/800px-1957_African_Cup_of_Nations.jpg"
+                alt="CAN 1957"
+              />
+            </div>
+            <div class="timeline-content">
+              <h3>1957 - Première édition</h3>
+              <p>
+                La première CAN a eu lieu au Soudan avec seulement 3 équipes
+                participantes. L'Égypte remporte le trophée en battant
+                l'Éthiopie en finale.
+              </p>
+            </div>
+          </div>
+
+          <!-- Timeline Item 2 -->
+          <div class="timeline-item">
+            <div class="timeline-img">
+              <img
+                src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Ghana_1963_African_Cup_of_Nations.jpg/800px-Ghana_1963_African_Cup_of_Nations.jpg"
+                alt="CAN 1963"
+              />
+            </div>
+            <div class="timeline-content">
+              <h3>1963 - Expansion du tournoi</h3>
+              <p>
+                Le Ghana accueille la 4ème édition avec 6 équipes. Le pays hôte
+                remporte son premier titre, marquant le début de sa domination
+                dans les années 60.
+              </p>
+            </div>
+          </div>
+
+          <!-- Timeline Item 3 -->
+          <div class="timeline-item">
+            <div class="timeline-img">
+              <img
+                src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/1976_African_Cup_of_Nations.jpg/800px-1976_African_Cup_of_Nations.jpg"
+                alt="CAN 1976"
+              />
+            </div>
+            <div class="timeline-content">
+              <h3>1976 - Victoire du Maroc</h3>
+              <p>
+                Le Maroc remporte son seul titre à ce jour lors de la CAN 1976
+                en Éthiopie, avec une équipe emmenée par Ahmed Faras, meilleur
+                buteur du tournoi.
+              </p>
+            </div>
+          </div>
+
+          <!-- Timeline Item 4 -->
+          <div class="timeline-item">
+            <div class="timeline-img">
+              <img
+                src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/1992_African_Cup_of_Nations.jpg/800px-1992_African_Cup_of_Nations.jpg"
+                alt="CAN 1992"
+              />
+            </div>
+            <div class="timeline-content">
+              <h3>1992 - Première victoire ivoirienne</h3>
+              <p>
+                La Côte d'Ivoire remporte son premier titre au Sénégal après une
+                finale légendaire contre le Ghana, remportée 11-10 aux tirs au
+                but.
+              </p>
+            </div>
+          </div>
+
+          <!-- Timeline Item 5 -->
+          <div class="timeline-item">
+            <div class="timeline-img">
+              <img
+                src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/2010_African_Cup_of_Nations.jpg/800px-2010_African_Cup_of_Nations.jpg"
+                alt="CAN 2010"
+              />
+            </div>
+            <div class="timeline-content">
+              <h3>2010 - Triplé égyptien</h3>
+              <p>
+                L'Égypte réalise un triplé historique en remportant trois
+                éditions consécutives (2006, 2008, 2010), établissant un record
+                toujours inégalé.
+              </p>
+            </div>
+          </div>
+
+          <!-- Timeline Item 6 -->
+          <div class="timeline-item">
+            <div class="timeline-img">
+              <img
+                src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/2021_African_Cup_of_Nations_Final.jpg/800px-2021_African_Cup_of_Nations_Final.jpg"
+                alt="CAN 2021"
+              />
+            </div>
+            <div class="timeline-content">
+              <h3>2021 - Premier titre sénégalais</h3>
+              <p>
+                Le Sénégal remporte enfin son premier titre après plusieurs
+                finales perdues, battant l'Égypte aux tirs au but au Cameroun.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="row gy-4">
+          <div class="col-lg-4 col-md-6 text-center text-lg-start">
+            <img
+              src="https://upload.wikimedia.org/wikipedia/fr/thumb/0/0f/Conf%C3%A9d%C3%A9ration_Africaine_de_Football_logo.svg/1200px-Conf%C3%A9d%C3%A9ration_Africaine_de_Football_logo.svg.png"
+              alt="Logo CAN 2025"
+              class="footer-logo"
+            />
+            <p>Coupe d'Afrique des Nations 2025</p>
+            <div
+              class="social-icons d-flex justify-content-center justify-content-lg-start"
+            >
+              <a href="#"><i class="fab fa-facebook"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6">
+            <h5>Liens Rapides</h5>
+            <div class="footer-links">
+              <a href="home.html">Accueil</a>
+              <a href="teams-groups.html">Équipes</a>
+              <a href="news.html">Actualités</a>
+              <a href="teams-groups.html">Stades</a>
+              <a href="tickets.html">Billets</a>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-12">
+            <h5>Contact</h5>
+            <div class="footer-links">
+              <a href="#"
+                ><i class="fas fa-envelope me-2"></i> info@can2025.ma</a
+              >
+              <a href="#"
+                ><i class="fas fa-phone me-2"></i> +212 5 22 22 22 22</a
+              >
+              <a href="#"
+                ><i class="fas fa-map-marker-alt me-2"></i> Rabat, Maroc</a
+              >
+            </div>
+          </div>
+        </div>
+        <div class="copyright">
+          <p>
+            &copy; 2025 Coupe d'Afrique des Nations - Maroc. Tous droits
+            réservés.
+          </p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
