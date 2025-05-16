@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <!-- Meta tags for character encoding and responsive design -->
+    <meta charset="UTF-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <title>Réservation Billets - CAN 2025</title>
+    
+    <!-- External CSS libraries -->
+    <!-- Bootstrap for modern responsive design -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts for typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS file -->
+    <link href="styles/tickets.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <!-- Fixed top navigation with logo and menu items -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+      <div class="container">
+        <!-- Logo and brand name -->
+        <a class="navbar-brand" href="#">
+          <img src="images/logo_can.png" alt="Logo CAF" height="50" />
+          CAN 2025
+        </a>
+        <!-- Mobile menu toggle button -->
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <!-- Navigation menu items -->
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="home.html"><i class="fas fa-home me-1"></i> Accueil</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="teams-groups.html"><i class="fas fa-users me-1"></i> Équipes</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="news.html"><i class="fas fa-newspaper me-1"></i> Actualités</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="venues.html"><i class="fas fa-stadium me-1"></i> Stades</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" href="tickets.html"><i class="fas fa-ticket-alt me-1"></i> Billets</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <!-- Header with tournament information and dates -->
+    <header>
+        <div class="overlay"></div>
+        <div class="container">
+            <div class="hero">
+                <h1>Coupe d'Afrique des Nations 2025</h1>
+                <p>Réservez vos billets pour les matchs de la CAN Maroc 2025</p>
+                <div class="date-badge">21 décembre 2025 - 18 janvier 2026</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Title Section -->
+    <div class="page-title">
+        <div class="container">
+            <h2>Réservation de Billets</h2>
+        </div>
+    </div>
+
+    <!-- Main Content Section -->
+    <!-- Displays list of available matches -->
+    <main class="container my-5">
+        <h2 class="mb-4 text-center">Planning des matchs</h2>
+        <!-- Dynamic content: Match cards will be inserted here by tickets.js -->
+        <div id="matches-list" class="row g-4 justify-content-center">
+            <!-- Match cards will be dynamically inserted here -->
+        </div>
+    </main>
+
+    <!-- Footer Section -->
+    <!-- Contains contact information, quick links, and social media -->
+    <footer class="footer">
+      <div class="container">
+        <div class="row gy-4">
+          <!-- Logo and social media section -->
+          <div class="col-lg-4 col-md-6 text-center text-lg-start">
+            <img src="images/logo_can.png" alt="Logo CAN 2025" class="footer-logo"/>
+            <p>Coupe d'Afrique des Nations 2025</p>
+            <div class="social-icons d-flex justify-content-center justify-content-lg-start">
+              <a href="#"><i class="fab fa-facebook"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+          </div>
+          <!-- Quick links section -->
+          <div class="col-lg-4 col-md-6">
+            <h5>Liens Rapides</h5>
+            <div class="footer-links">
+              <a href="home.html">Accueil</a>
+              <a href="teams-groups.html">Équipes</a>
+              <a href="news.html">Actualités</a>
+              <a href="teams-groups.html">Stades</a>
+              <a href="tickets.html">Billets</a>
+            </div>
+          </div>
+          <!-- Contact information section -->
+          <div class="col-lg-4 col-md-12">
+            <h5>Contact</h5>
+            <div class="footer-links">
+              <a href="#"><i class="fas fa-envelope me-2"></i> info@can2025.ma</a>
+              <a href="#"><i class="fas fa-phone me-2"></i> +212 5 22 22 22 22</a>
+              <a href="#"><i class="fas fa-map-marker-alt me-2"></i> Rabat, Maroc</a>
+            </div>
+          </div>
+        </div>
+        <!-- Copyright notice -->
+        <div class="copyright">
+          <p>&copy; 2025 Coupe d'Afrique des Nations - Maroc. Tous droits réservés.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- JavaScript Libraries -->
+    <!-- Bootstrap JS for interactive components -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JavaScript for ticket functionality -->
+    <script src="scripts/tickets.js"></script>
+    <!-- Mobile menu functionality -->
+    <script>
+        // Mobile menu toggle functionality
+        document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+    </script>
+</body>
+</html>

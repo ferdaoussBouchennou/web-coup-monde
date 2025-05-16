@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <!-- adapte le site aux écrans mobiles -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Titre de la page affiché dans l'onglet du navigateur -->
+    <title>CAN 2025 - Équipes et Groupes</title>
+    <!-- Bootstrap CSS - Importation du framework CSS Bootstrap depuis CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome - Importation de la bibliothèque d'icônes Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!--Polices personnalisées,`Poppins` (pour les titres) et `Montserrat` (pour le corps) chargées depuis les serveurs Google-->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Lien vers la feuille de style personnalisée -->
+    <link href="styles/teams-groups.css" rel="stylesheet">
+    <!-- Lien vers le JavaScript de Bootstrap -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Lien vers le JavaScript personnalisé -->
+    <script src="scripts/teams-groups.js"></script>
+
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+      <div class="container">
+        <a class="navbar-brand" href="#">
+          <img  src="images/logo_can.png" alt="Logo CAF" height="50"  />
+          CAN 2025
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="home.html"
+                ><i class="fas fa-home me-1"></i> Accueil</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" href="teams-groups.html"
+                ><i class="fas fa-users me-1"></i> Équipes</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="news.html"
+                ><i class="fas fa-newspaper me-1"></i> Actualités</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="venues.html"
+                ><i class="fas fa-stadium me-1"></i> Stades</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="tickets.html"
+                ><i class="fas fa-ticket-alt me-1"></i> Billets</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+    <!-- Header Section -->
+    <header>
+    <!-- Div pour l'effet de superposition -->
+     <div class="overlay"></div>
+    <!-- Conteneur Bootstrap pour centrer le contenu -->
+     <div class="container">
+        <!--Structure classique pour une "hero section" (bannière principale)-->
+         <div class="hero">
+             <h1>Coupe d'Afrique des Nations 2025</h1>
+             <p>Découvrez les groupes de la 35ème édition de la CAN qui se déroulera au Maroc</p>
+             <!--Badge stylisé pour mettre en avant la date-->
+             <div class="date-badge">21 décembre 2025 - 18 janvier 2026</div>
+         </div>
+     </div>
+ </header>
+ 
+ <!-- Page Title -->
+ <div class="page-title">
+     <div class="container">
+         <h2>Les Groupes et Équipes de la CAN Maroc 2025</h2>
+     </div>
+ </div>
+ <!-- Search Bar -->
+  <!-- Conteneur pour la barre de recherche -->
+ <div class="search-container">
+     <div class="container">
+        <!-- Row pour centrer la barre de recherche -->
+         <div class="row justify-content-center">
+            <!-- Colonne responsive avec différentes largeurs selon les écrans -->
+             <div class="col-lg-6 col-md-8 col-sm-10">
+               <!-- Conteneur pour le champ de recherche et le bouton -->
+                 <div class="search-box">
+                    <!--`form-control` : classe Bootstrap pour styliser les inputs et `id="team-search"` : utilisé en JS pour cibler l'élément-->
+                     <input type="text" id="team-search" class="form-control" placeholder="Rechercher une équipe...">
+                     <!--bouton pour la recherche-->
+                     <button class="search-btn">
+                        <!-- Icône de loupe de Font Awesome -->
+                        <i class="fas fa-search"></i>
+                     </button>
+                 </div>
+                    <!-- Conteneur vide pour afficher les résultats de recherche via JavaScript -->
+                 <div id="search-results" class="search-results"></div>
+             </div>
+         </div>
+     </div>
+ </div>
+    <!-- Groups Navigation -->
+        <!-- Ligne Bootstrap avec marge inférieure -->
+         <div class="row mb-5">
+            <!-- Colonne prenant toute la largeur -->
+             <div class="col-12">
+                <!-- Liste de navigation avec style pills de Bootstrap, centrée -->
+                 <ul class="nav nav-pills justify-content-center mb-4" id="groups-tab" role="tablist">
+                    <!-- Élément de navigation -->
+                     <li class="nav-item" role="presentation">
+                        <!-- Bouton pour le groupe A -->
+                         <button class="nav-link active" id="group-a-tab" data-bs-toggle="pill" data-bs-target="#group-a" type="button" role="tab">Groupe A</button>
+                     </li>
+                     <li class="nav-item" role="presentation">
+                        <!-- Bouton pour le groupe B -->
+                         <button class="nav-link" id="group-b-tab" data-bs-toggle="pill" data-bs-target="#group-b" type="button" role="tab">Groupe B</button>
+                     </li>
+                     <li class="nav-item" role="presentation">
+                        <!-- Bouton pour le groupe C -->
+                         <button class="nav-link" id="group-c-tab" data-bs-toggle="pill" data-bs-target="#group-c" type="button" role="tab">Groupe C</button>
+                     </li>
+                     <li class="nav-item" role="presentation">
+                        <!-- Bouton pour le groupe D -->
+                         <button class="nav-link" id="group-d-tab" data-bs-toggle="pill" data-bs-target="#group-d" type="button" role="tab">Groupe D</button>
+                     </li>
+                     <li class="nav-item" role="presentation">
+                        <!-- Bouton pour le groupe E -->
+                         <button class="nav-link" id="group-e-tab" data-bs-toggle="pill" data-bs-target="#group-e" type="button" role="tab">Groupe E</button>
+                     </li>
+                     <li class="nav-item" role="presentation">
+                        <!-- Bouton pour le groupe F -->
+                         <button class="nav-link" id="group-f-tab" data-bs-toggle="pill" data-bs-target="#group-f" type="button" role="tab">Groupe F</button>
+                     </li>
+                 </ul>
+             </div>
+         </div>
+ 
+         <!-- Main Content -->
+     <main class="container my-5"> <!-- Conteneur principal avec marges verticales -->
+         <!-- Groups Content -->
+         <div class="tab-content" id="groups-tabContent"> <!-- Conteneur pour le contenu des onglets -->
+             <!-- Group A -->
+             <div class="tab-pane fade show active" id="group-a" role="tabpanel"> <!-- Panneau d'onglet pour le Groupe A, visible par défaut -->
+                 <div class="row"> <!-- Ligne Bootstrap pour organiser en colonnes -->
+                     <div class="col-lg-8"> <!-- Colonne gauche prenant 8/12 de la largeur sur grands écrans -->
+                         <div class="group-container"> <!-- Conteneur pour les informations du groupe -->
+                             <div class="group-header">Groupe A</div>
+                             <div class="team-card" onclick="showTeamDetails('maroc')"> <!-- Carte d'équipe cliquable qui déclenche la fonction JavaScript showTeamDetails -->
+                                 <img src="https://flagcdn.com/w80/ma.png" alt="Drapeau Maroc" class="team-flag"> <!-- Image du drapeau marocain -->
+                                 <div class="team-name">Maroc</div>
+                                 <div class="team-fifa-rank">FIFA: 13</div> <!-- Classement FIFA de l'équipe -->
+                                 <i class="fas fa-chevron-right"></i> 
+                             </div>
+                             <div class="team-card" onclick="showTeamDetails('mali')">
+                                <img src="https://flagcdn.com/w80/ml.png" alt="Drapeau Mali" class="team-flag">
+                                <div class="team-name">Mali</div>
+                                <div class="team-fifa-rank">FIFA: 47</div>
+                                <i class="fas fa-chevron-right"></i>
+                            </div>
+                            <div class="team-card" onclick="showTeamDetails('zambie')">
+                                <img src="https://flagcdn.com/w80/zm.png" alt="Drapeau Mali" class="team-flag">
+                                <div class="team-name">Zambie</div>
+                                <div class="team-fifa-rank">FIFA: 87</div>
+                                <i class="fas fa-chevron-right"></i>
+                            </div>
+                            <div class="team-card" onclick="showTeamDetails('comores')">
+                                <img src="https://flagcdn.com/w80/km.png" alt="Drapeau Mali" class="team-flag">
+                                <div class="team-name">Comores</div>
+                                <div class="team-fifa-rank">FIFA: 119</div>
+                                <i class="fas fa-chevron-right"></i>
+                            </div>
+                         </div>
+                     </div>
+                     <div class="col-lg-4 mt-4 mt-lg-0"> <!-- Colonne droite prenant 4/12 de la largeur sur grands écrans, avec marge supérieure sur petits écrans -->
+                         <div class="group-matches"> <!-- Conteneur pour les matches du groupe -->
+                             <h5>Matches du Groupe A</h5>
+                             <ul class="list-group"> <!-- Liste Bootstrap stylisée -->
+                                 <li class="list-group-item">  <!-- Élément de liste pour un match -->
+                                     <i class="fas fa-futbol me-2 text-success"></i> Maroc Vs Comores <!-- Icône de ballon avec marge et texte de l'affiche du match -->
+                                     <span class="badge">21/12/2025</span> <!-- Badge affichant la date du match -->
+                                 </li>
+                                 <!--Meme chose pour les autres-->
+                                 <li class="list-group-item">
+                                     <i class="fas fa-futbol me-2 text-success"></i> Mali Vs Zambie
+                                     <span class="badge">22/12/2025</span>
+                                 </li>
+                                 <li class="list-group-item">
+                                     <i class="fas fa-futbol me-2 text-success"></i> Maroc Vs Mali
+                                     <span class="badge">26/12/2025</span>
+                                 </li>
+                                 <li class="list-group-item">
+                                     <i class="fas fa-futbol me-2 text-success"></i> Zambie Vs Comores
+                                     <span class="badge">26/12/2025</span>
+                                 </li>
+                                 <li class="list-group-item">
+                                     <i class="fas fa-futbol me-2 text-success"></i> Maroc Vs Zambie
+                                     <span class="badge">29/12/2025</span>
+                                 </li>
+                                 <li class="list-group-item">
+                                     <i class="fas fa-futbol me-2 text-success"></i> Comores Vs Mali
+                                     <span class="badge">29/12/2025</span>
+                                 </li>
+                             </ul>
+                         </div>
+                     </div>
+                 </div>
+             </div>
+ 
+             <!-- Group B -->
+             <div class="tab-pane fade" id="group-b" role="tabpanel"> <!-- Panneau d'onglet pour le Groupe B, n'est pas visible par défaut -->
+                 <div class="row">
+                     <div class="col-md-8"> <!-- Colonne gauche prenant 8/12 de la largeur sur moyens écrans -->
+                         <div class="group-container">
+                             <div class="group-header">Groupe B</div>
+                             <div class="team-card" onclick="showTeamDetails('egypte')">
+                                <img src="https://flagcdn.com/w80/eg.png" alt="Drapeau Égypte" class="team-flag">
+                                <div class="team-name">Égypte</div>
+                                <div class="team-fifa-rank">FIFA: 33</div>
+                                <i class="fas fa-chevron-right"></i>
+                            </div>
+                            <div class="team-card" onclick="showTeamDetails('afrique_du_sud')">
+                                <img src="https://flagcdn.com/w80/za.png" alt="Drapeau Afrique du Sud" class="team-flag">
+                                <div class="team-name">Afrique du Sud</div>
+                                <div class="team-fifa-rank">FIFA: 71</div>
+                                <i class="fas fa-chevron-right"></i>
+                            </div>
+                            <div class="team-card" onclick="showTeamDetails('angola')">
+                                <img src="https://flagcdn.com/w80/ao.png" alt="Drapeau Angola" class="team-flag">
+                                <div class="team-name">Angola</div>
+                                <div class="team-fifa-rank">FIFA: 121</div>
+                                <i class="fas fa-chevron-right"></i>
+                            </div>
+                            <div class="team-card" onclick="showTeamDetails('zimbabwe')">
+                                <img src="https://flagcdn.com/w80/zw.png" alt="Drapeau Angola" class="team-flag">
+                                <div class="team-name">Zimbabwe</div>
+                                <div class="team-fifa-rank">FIFA: 129</div>
+                                <i class="fas fa-chevron-right"></i>
+                            </div>
+                         </div>
+                     </div>
+                     <div class="col-md-4">
+                         <div class="group-matches p-4 bg-light rounded">
+                             <h5 class="text-center mb-3">Matches du Groupe B</h5>
+                             <ul class="list-group">
+                                <li class="list-group-item">
+                                    <i class="fas fa-futbol me-2 text-success"></i> Egypte Vs Zimbabwe
+                                    <span class="badge">22/12/2025</span>
+                                </li>
+                                <li class="list-group-item">
+                                    <i class="fas fa-futbol me-2 text-success"></i> Afrique du Sud Vs Angola
+                                    <span class="badge">22/12/2025</span>
+                                </li>
+                                <li class="list-group-item">
+                                    <i class="fas fa-futbol me-2 text-success"></i> Egypte Vs Afrique du Sud
+                                    <span class="badge">26/12/2025</span>
+                                </li>
+                                <li class="list-group-item">
+                                    <i class="fas fa-futbol me-2 text-success"></i> Angola Vs Zimbabwe
+                                    <span class="badge">26/12/2025</span>
+                                </li>
+                                <li class="list-group-item">
+                                    <i class="fas fa-futbol me-2 text-success"></i> Egypte Vs Angola
+                                    <span class="badge">29/12/2025</span>
+                                </li>
+                                <li class="list-group-item">
+                                    <i class="fas fa-futbol me-2 text-success"></i> Zimbabwe Vs Afrique du Sud
+                                    <span class="badge">29/12/2025</span>
+                                </li>
+                            </ul>
+                         </div>
+                     </div>
+                 </div>
+             </div>
+ 
+             <!-- Group C -->
+             <div class="tab-pane fade" id="group-c" role="tabpanel">
+                 <div class="row">
+                     <div class="col-md-8">
+                         <div class="group-container">
+                             <div class="group-header">Groupe C</div>
+                             <div class="team-card" onclick="showTeamDetails('nigeria')">
+                                <img src="https://flagcdn.com/w80/ng.png" alt="Drapeau Nigeria" class="team-flag">
+                                <div class="team-name">Nigeria</div>
+                                <div class="team-fifa-rank">FIFA: 32</div>
+                                <i class="fas fa-chevron-right"></i>
+                            </div>
+                             <div class="team-card" onclick="showTeamDetails('tunisie')">
+                                 <img src="https://flagcdn.com/w80/tn.png" alt="Drapeau Tunisie" class="team-flag">
+                                 <div class="team-name">Tunisie</div>
+                                 <div class="team-fifa-rank">FIFA: 30</div>
+                                 <i class="fas fa-chevron-right"></i>
+                             </div>
+                        
+                             <div class="team-card" onclick="showTeamDetails('ouganda')">
+                                 <img src="https://flagcdn.com/w80/ug.png" alt="Drapeau Mali" class="team-flag">
+                                 <div class="team-name">Ouganda</div>
+                                 <div class="team-fifa-rank">FIFA: 88</div>
+                                 <i class="fas fa-chevron-right"></i>
+                             </div>
+                             <div class="team-card" onclick="showTeamDetails('tanzanie')">
+                                <img src="https://flagcdn.com/w80/tz.png" alt="Drapeau Tanzanie" class="team-flag">
+                                <div class="team-name">Tanzanie</div>
+                                <div class="team-fifa-rank">FIFA: 82</div>
+                                <i class="fas fa-chevron-right"></i>
+                            </div>
+                         </div>
+                     </div>
+                     <div class="col-md-4">
+                         <div class="group-matches p-4 bg-light rounded">
+                             <h5 class="text-center mb-3">Matches du Groupe C</h5>
+                             <ul class="list-group">
+                                <li class="list-group-item">
+                                    <i class="fas fa-futbol me-2 text-success"></i> Nigeria Vs Tanzanie
+                                    <span class="badge">23/12/2025</span>
+                                </li>
+                                <li class="list-group-item">
+                                    <i class="fas fa-futbol me-2 text-success"></i> Tunisie Vs Ouganda
+                                    <span class="badge">23/12/2025</span>
+                                </li>
+                                <li class="list-group-item">
+                                    <i class="fas fa-futbol me-2 text-success"></i> Nigeria Vs Tunisie
+                                    <span class="badge">27/12/2025</span>
+                                </li>
+                                <li class="list-group-item">
+                                    <i class="fas fa-futbol me-2 text-success"></i> Ouganda Vs Tanzanie
+                                    <span class="badge">27/12/2025</span>
+                                </li>
+                                <li class="list-group-item">
+                                    <i class="fas fa-futbol me-2 text-success"></i> Nigeria Vs Ouganda
+                                    <span class="badge">30/12/2025</span>
+                                </li>
+                                <li class="list-group-item">
+                                    <i class="fas fa-futbol me-2 text-success"></i> Tanzanie Vs Tunisie
+                                    <span class="badge">30/12/2025</span>
+                                </li>
+                            </ul>
+                         </div>
+                     </div>
+                 </div>
+             </div>
+ 
+             <!-- Group D -->
+             <div class="tab-pane fade" id="group-d" role="tabpanel">
+                 <div class="row">
+                     <div class="col-md-8">
+                         <div class="group-container">
+                             <div class="group-header">Groupe D</div>
+                             <div class="team-card" onclick="showTeamDetails('senegal')">
+                                <img src="https://flagcdn.com/w80/sn.png" alt="Drapeau Sénégal" class="team-flag">
+                                <div class="team-name">Sénégal</div>
+                                <div class="team-fifa-rank">FIFA: 18</div>
+                                <i class="fas fa-chevron-right"></i>
+                            </div>
+                             <div class="team-card" onclick="showTeamDetails('rdcongo')">
+                                 <img src="https://flagcdn.com/w80/cd.png" alt="Drapeau RDC" class="team-flag">
+                                 <div class="team-name">RD Congo</div>
+                                 <div class="team-fifa-rank">FIFA: 68</div>
+                                 <i class="fas fa-chevron-right"></i>
+                             </div>
+                             <div class="team-card" onclick="showTeamDetails('benin')">
+                                <img src="https://flagcdn.com/w80/bj.png" alt="Drapeau Bénin" class="team-flag">
+                                <div class="team-name">Bénin</div>
+                                <div class="team-fifa-rank">FIFA: 85</div>
+                                <i class="fas fa-chevron-right"></i>
+                            </div>
+                             <div class="team-card" onclick="showTeamDetails('botswana')">
+                                 <img src="https://flagcdn.com/w80/bw.png" alt="Drapeau Mauritanie" class="team-flag">
+                                 <div class="team-name">Botswana</div>
+                                 <div class="team-fifa-rank">FIFA: 150</div>
+                                 <i class="fas fa-chevron-right"></i>
+                             </div>
+                         </div>
+                     </div>
+                     <div class="col-md-4">
+                         <div class="group-matches p-4 bg-light rounded">
+                             <h5 class="text-center mb-3">Matches du Groupe D</h5>
+                             <ul class="list-group">
+                                <li class="list-group-item">
+                                    <i class="fas fa-futbol me-2 text-success"></i> Sénégal Vs Botswana
+                                    <span class="badge">23/12/2025</span>
+                                </li>
+                                <li class="list-group-item">
+                                    <i class="fas fa-futbol me-2 text-success"></i> RD Congo Vs Bénin
+                                    <span class="badge">23/12/2025</span>
+                                </li>
+                                <li class="list-group-item">
+                                    <i class="fas fa-futbol me-2 text-success"></i> RD Congo Vs Sénégal
+                                    <span class="badge">27/12/2025</span>
+                                </li>
+                                <li class="list-group-item">
+                                    <i class="fas fa-futbol me-2 text-success"></i> Bénin Vs Botswana
+                                    <span class="badge">27/12/2025</span>
+                                </li>
+                                <li class="list-group-item">
+                                    <i class="fas fa-futbol me-2 text-success"></i> Botswana Vs RD Congo
+                                    <span class="badge">30/12/2025</span>
+                                </li>
+                                <li class="list-group-item">
+                                    <i class="fas fa-futbol me-2 text-success"></i> Bénin Vs Sénégal
+                                    <span class="badge">30/12/2025</span>
+                                </li>
+                            </ul>
+                         </div>
+                     </div>
+                 </div>
+             </div>
+ 
+             <!-- Group E -->
+             <div class="tab-pane fade" id="group-e" role="tabpanel">
+                 <div class="row">
+                     <div class="col-md-8">
+                         <div class="group-container">
+                             <div class="group-header">Groupe E</div>
+                             <div class="team-card" onclick="showTeamDetails('algerie')">
+                                <img src="https://flagcdn.com/w80/dz.png" alt="Drapeau Algérie" class="team-flag">
+                                <div class="team-name">Algérie</div>
+                                <div class="team-fifa-rank">FIFA: 35</div>
+                                <i class="fas fa-chevron-right"></i>
+                            </div>
+                            <div class="team-card" onclick="showTeamDetails('burkinafaso')">
+                                <img src="https://flagcdn.com/w80/bf.png" alt="Drapeau Burkina Faso" class="team-flag">
+                                <div class="team-name">Burkina Faso</div>
+                                <div class="team-fifa-rank">FIFA: 59</div>
+                                <i class="fas fa-chevron-right"></i>
+                            </div>
+                             <div class="team-card" onclick="showTeamDetails('guinee_equatoriale')">
+                                 <img src="https://flagcdn.com/w80/gq.png" alt="Drapeau Guinée" class="team-flag">
+                                 <div class="team-name">Guinée équatoriale</div>
+                                 <div class="team-fifa-rank">FIFA: 103</div>
+                                 <i class="fas fa-chevron-right"></i>
+                             </div>
+                             <div class="team-card" onclick="showTeamDetails('soudan')">
+                                 <img src="https://flagcdn.com/w80/sd.png" alt="Drapeau Zambie" class="team-flag">
+                                 <div class="team-name">Soudan</div>
+                                 <div class="team-fifa-rank">FIFA: 126</div>
+                                 <i class="fas fa-chevron-right"></i>
+                             </div>
+                             
+                         </div>
+                     </div>
+                     <div class="col-md-4">
+                         <div class="group-matches p-4 bg-light rounded">
+                             <h5 class="text-center mb-3">Matches du Groupe E</h5>
+                             <ul class="list-group">
+                                <li class="list-group-item">
+                                    <i class="fas fa-futbol me-2 text-success"></i> Algérie Vs Soudan
+                                    <span class="badge">24/12/2025</span>
+                                </li>
+                                <li class="list-group-item">
+                                    <i class="fas fa-futbol me-2 text-success"></i> Burkina Faso Vs Guinée Équatoriale
+                                    <span class="badge">24/12/2025</span>
+                                </li>
+                                <li class="list-group-item">
+                                    <i class="fas fa-futbol me-2 text-success"></i> Algérie Vs Burkina Faso
+                                    <span class="badge">28/12/2025</span>
+                                </li>
+                                <li class="list-group-item">
+                                    <i class="fas fa-futbol me-2 text-success"></i> Guinée Équatoriale Vs Soudan
+                                    <span class="badge">28/12/2025</span>
+                                </li>
+                                <li class="list-group-item">
+                                    <i class="fas fa-futbol me-2 text-success"></i> Guinée Équatoriale Vs Algérie
+                                    <span class="badge">31/12/2025</span>
+                                </li>
+                                <li class="list-group-item">
+                                    <i class="fas fa-futbol me-2 text-success"></i> Burkina Faso Vs Soudan
+                                    <span class="badge">31/12/2025</span>
+                                </li>
+                            </ul>
+                         </div>
+                     </div>
+                 </div>
+             </div>
+ 
+             <!-- Group F -->
+             <div class="tab-pane fade" id="group-f" role="tabpanel">
+                 <div class="row">
+                     <div class="col-md-8">
+                         <div class="group-container">
+                             <div class="group-header">Groupe F</div>
+                             <div class="team-card" onclick="showTeamDetails('cote-ivoire')">
+                                 <img src="https://flagcdn.com/w80/ci.png" alt="Drapeau Côte d'Ivoire" class="team-flag">
+                                 <div class="team-name">Côte d'Ivoire</div>
+                                 <div class="team-fifa-rank">FIFA: 62</div>
+                                 <i class="fas fa-chevron-right"></i>
+                             </div>
+                             <div class="team-card" onclick="showTeamDetails('cameroun')">
+                                <img src="https://flagcdn.com/w80/cm.png" alt="Drapeau Cameroun" class="team-flag">
+                                <div class="team-name">Cameroun</div>
+                                <div class="team-fifa-rank">FIFA: 50</div>
+                                <i class="fas fa-chevron-right"></i>
+                            </div>
+                             <div class="team-card" onclick="showTeamDetails('gabon')">
+                                 <img src="https://flagcdn.com/w80/ga.png" alt="Drapeau Cap-Vert" class="team-flag">
+                                 <div class="team-name">Gabon</div>
+                                 <div class="team-fifa-rank">FIFA: 81</div>
+                                 <i class="fas fa-chevron-right"></i>
+                             </div>
+                             <div class="team-card" onclick="showTeamDetails('mozambique')">
+                                <img src="https://flagcdn.com/w80/mz.png" alt="Drapeau Cap-Vert" class="team-flag">
+                                <div class="team-name">Mozambique</div>
+                                <div class="team-fifa-rank">FIFA: 119</div>
+                                <i class="fas fa-chevron-right"></i>
+                            </div>
+                             
+                    
+                         </div>
+                     </div>
+                     <div class="col-md-4">
+                         <div class="group-matches p-4 bg-light rounded">
+                             <h5 class="text-center mb-3">Matches du Groupe F</h5>
+                             <ul class="list-group">
+                                <li class="list-group-item">
+                                    <i class="fas fa-futbol me-2 text-success"></i> Côte d'Ivoire Vs Mozambique
+                                    <span class="badge">24/12/2025</span>
+                                </li>
+                                <li class="list-group-item">
+                                    <i class="fas fa-futbol me-2 text-success"></i> Cameroun Vs Gabon
+                                    <span class="badge">24/12/2025</span>
+                                </li>
+                                <li class="list-group-item">
+                                    <i class="fas fa-futbol me-2 text-success"></i> Cameroun Vs Côte d'Ivoire
+                                    <span class="badge">28/12/2025</span>
+                                </li>
+                                <li class="list-group-item">
+                                    <i class="fas fa-futbol me-2 text-success"></i> Gabon Vs Mozambique
+                                    <span class="badge">28/12/2025</span>
+                                </li>
+                                <li class="list-group-item">
+                                    <i class="fas fa-futbol me-2 text-success"></i> Cameroun Vs Mozambique
+                                    <span class="badge">31/12/2025</span>
+                                </li>
+                                <li class="list-group-item">
+                                    <i class="fas fa-futbol me-2 text-success"></i> Côte d'Ivoire Vs Gabon
+                                    <span class="badge">31/12/2025</span>
+                                </li>
+                            </ul>
+                         </div>
+                     </div>
+                 </div>
+             </div>
+         </div>
+ 
+         <!-- Team Details Section -->
+         <div id="team-details-container" class="team-details">
+            <!-- Content will be dynamically inserted here by JavaScript -->
+         </div>
+     </main>
+ 
+     <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="row gy-4">
+          <div class="col-lg-4 col-md-6 text-center text-lg-start">
+            <img
+             src="images/logo_can.png" alt="Logo CAN 2025"
+              class="footer-logo"
+            />
+            <p>Coupe d'Afrique des Nations 2025</p>
+            <div
+              class="social-icons d-flex justify-content-center justify-content-lg-start"
+            >
+              <a href="#"><i class="fab fa-facebook"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6">
+            <h5>Liens Rapides</h5>
+            <div class="footer-links">
+              <a href="home.html">Accueil</a>
+              <a href="teams-groups.html">Équipes</a>
+              <a href="news.html">Actualités</a>
+              <a href="teams-groups.html">Stades</a>
+              <a href="tickets.html">Billets</a>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-12">
+            <h5>Contact</h5>
+            <div class="footer-links">
+              <a href="#"
+                ><i class="fas fa-envelope me-2"></i> info@can2025.ma</a
+              >
+              <a href="#"
+                ><i class="fas fa-phone me-2"></i> +212 5 22 22 22 22</a
+              >
+              <a href="#"
+                ><i class="fas fa-map-marker-alt me-2"></i> Rabat, Maroc</a
+              >
+            </div>
+          </div>
+        </div>
+        <div class="copyright">
+          <p>
+            &copy; 2025 Coupe d'Afrique des Nations - Maroc. Tous droits
+            réservés.
+          </p>
+        </div>
+      </div>
+    </footer>
+</body>
+</html>
