@@ -1,781 +1,854 @@
+/* Définition des variables CSS pour les couleurs */
 :root {
-    --maroc-red: #c1272d;
-    --maroc-green: #006233;
-    --gold: #d4af37;
-    --light-beige: #f8f6f0;
-    --dark-gray: #333333;
-    --light-gray: #f5f5f5;
+    --maroc-red: #c1272d; /* Rouge marocain */
+    --maroc-green: #006233; /* Vert marocain */
+    --gold: #d4af37; /* Couleur or */
+    --light-beige: #f8f6f0; /* Beige clair */
+    --dark-gray: #333333; /* Gris foncé */
+    --light-gray: #f5f5f5; /* Gris clair */
 }
 
+/* Styles de base pour le corps de la page */
 body {
-    font-family: 'Poppins', sans-serif;
-    color: var(--dark-gray);
-    background-color: var(--light-beige);
-    background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgdmlld0JveD0iMCAwIDYwIDYwIj48ZyBmaWxsPSJub25lIiBzdHJva2U9IiNjNDEyMmYiIHN0cm9rZS1vcGFjaXR5PSIwLjA1IiBzdHJva2Utd2lkdGg9IjEiPjxwYXRoIGQ9Ik0wIDMwQzIwIDMwIDMwIDAgNjAgME02MCAzMEM2MCA1MCAzMCA2MCAxNSA2MEwwIDMwWiIvPjwvZz48L3N2Zz4=');
-    overflow-x: hidden;
-    position: relative;
-    padding-top: 70px; /* Espace pour le contenu */
-
+    font-family: 'Poppins', sans-serif; /* Police principale */
+    color: var(--dark-gray); /* Couleur du texte */
+    background-color: var(--light-beige); /* Couleur de fond */
+    background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgdmlld0JveD0iMCAwIDYwIDYwIj48ZyBmaWxsPSJub25lIiBzdHJva2U9IiNjNDEyMmYiIHN0cm9rZS1vcGFjaXR5PSIwLjA1IiBzdHJva2Utd2lkdGg9IjEiPjxwYXRoIGQ9Ik0wIDMwQzIwIDMwIDMwIDAgNjAgME02MCAzMEM2MCA1MCAzMCA2MCAxNSA2MEwwIDMwWiIvPjwvZz48L3N2Zz4='); /* Motif de fond SVG */
+    overflow-x: hidden; /* Masquer le défilement horizontal */
+    position: relative; /* Position relative pour les éléments enfants */
+    padding-top: 70px; /* Espace pour la barre de navigation */
 }
-/* Navigation Bar */
+
+/* Styles pour la barre de navigation */
 .navbar {
-    background: linear-gradient(135deg, var(--maroc-green));
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-    transition: all 0.3s ease;
-    padding: 0; /* Enlève le padding vertical */
+    background: linear-gradient(135deg, var(--maroc-green)); /* Dégradé de fond */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); /* Ombre portée */
+    transition: all 0.3s ease; /* Animation de transition */
+    padding: 0; /* Pas de padding */
     height: 70px; /* Hauteur fixe */
-    display: flex;
-    align-items: center;
+    display: flex; /* Disposition flex */
+    align-items: center; /* Centrer verticalement */
 }
 
-/* .navbar.scrolled {
-    padding: 10px 0;
-    background: rgba(0, 98, 51, 0.95);
-    backdrop-filter: blur(10px);
-} */
-
+/* Styles pour la marque de la navbar */
 .navbar-brand {
-    font-weight: 700;
-    font-size: 1.5rem;
-    display: flex;
-    align-items: center;
+    font-weight: 700; /* Gras */
+    font-size: 1.5rem; /* Taille de police */
+    display: flex; /* Disposition flex */
+    align-items: center; /* Centrer verticalement */
 }
 
+/* Styles pour l'image dans la navbar */
 .navbar-brand img {
-        max-height: 70px; /* Taille du logo sans dépasser */
-        height: auto;
-        width: auto;
-    }
+    max-height: 70px; /* Hauteur maximale */
+    height: auto; /* Hauteur automatique */
+    width: auto; /* Largeur automatique */
+}
 
+/* Styles pour les liens de navigation */
 .nav-link {
-    font-weight: 500;
-    padding: 8px 15px;
-    margin: 0 5px;
-    border-radius: 5px;
-    transition: all 0.3s ease;
-    position: relative;
+    font-weight: 500; /* Poids de police */
+    padding: 8px 15px; /* Espacement interne */
+    margin: 0 5px; /* Marge externe */
+    border-radius: 5px; /* Coins arrondis */
+    transition: all 0.3s ease; /* Animation de transition */
+    position: relative; /* Position relative */
 }
 
+/* Styles pour les liens de navigation au survol et actifs */
 .nav-link:hover, .nav-link.active {
-    background-color: rgba(255, 255, 255, 0.2);
+    background-color: rgba(255, 255, 255, 0.2); /* Fond semi-transparent */
 }
 
+/* Style supplémentaire pour le lien actif */
 .nav-link.active {
-    font-weight: 600;
+    font-weight: 600; /* Poids de police */
 }
 
-
+/* Pseudo-élément pour l'effet de soulignement */
 .nav-link::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 0;
-    height: 2px;
-    background-color: var(--gold);
-    transition: width 0.3s ease;
+    content: ''; /* Contenu vide */
+    position: absolute; /* Position absolue */
+    bottom: 0; /* Alignement en bas */
+    left: 50%; /* Centrage horizontal */
+    transform: translateX(-50%); /* Centrage précis */
+    width: 0; /* Largeur initiale nulle */
+    height: 2px; /* Hauteur de la ligne */
+    background-color: var(--gold); /* Couleur de la ligne */
+    transition: width 0.3s ease; /* Animation de la largeur */
 }
 
+/* Animation du pseudo-élément au survol */
 .nav-link:hover::after, .nav-link.active::after {
-    width: 70%;
+    width: 70%; /* Largeur au survol */
 }
 
+/* Styles pour l'en-tête */
 header {
-
-    background: linear-gradient(135deg, var(--maroc-green), var(--maroc-red));
-    color: white;
-    position: relative;
-    overflow: hidden;
-    border-bottom: 5px solid var(--gold);
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
-    height: 350px;
+    background: linear-gradient(135deg, var(--maroc-green), var(--maroc-red)); /* Dégradé de fond */
+    color: white; /* Couleur du texte */
+    position: relative; /* Position relative */
+    overflow: hidden; /* Masquer le débordement */
+    border-bottom: 5px solid var(--gold); /* Bordure inférieure */
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2); /* Ombre portée */
+    height: 350px; /* Hauteur fixe */
 }
 
+/* Overlay pour l'image de fond de l'en-tête */
 header .overlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-image: url('https://images.unsplash.com/photo-1522778119026-d647f0596c20?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8bW9yb2Njb3xlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=1400&q=80');
-    background-size: cover;
-    background-position: center;
-    opacity: 0.2;
-    z-index: 1;
-    animation: zoomBg 30s infinite alternate;
+    position: absolute; /* Position absolue */
+    top: 0; /* Alignement en haut */
+    left: 0; /* Alignement à gauche */
+    width: 100%; /* Pleine largeur */
+    height: 100%; /* Pleine hauteur */
+    background-image: url('https://images.unsplash.com/photo-1522778119026-d647f0596c20?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8bW9yb2Njb3xlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=1400&q=80'); /* Image de fond */
+    background-size: cover; /* Couvrir tout l'espace */
+    background-position: center; /* Centrer l'image */
+    opacity: 0.2; /* Transparence */
+    z-index: 1; /* Plan z */
+    animation: zoomBg 30s infinite alternate; /* Animation de zoom */
 }
 
+/* Animation de zoom pour l'overlay */
 @keyframes zoomBg {
-    0% { transform: scale(1); }
-    100% { transform: scale(1.1); }
+    0% { transform: scale(1); } /* État initial */
+    100% { transform: scale(1.1); } /* État final */
 }
 
+/* Styles pour la section hero */
 .hero {
-    padding: 60px 0;
-    text-align: center;
-    position: relative;
-    z-index: 2;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    height: 100%;
+    padding: 60px 0; /* Espacement interne */
+    text-align: center; /* Alignement du texte */
+    position: relative; /* Position relative */
+    z-index: 2; /* Plan z */
+    display: flex; /* Disposition flex */
+    flex-direction: column; /* Direction colonne */
+    align-items: center; /* Centrer horizontalement */
+    justify-content: center; /* Centrer verticalement */
+    height: 100%; /* Pleine hauteur */
 }
 
+/* Styles pour le titre principal */
 .hero h1 {
-    font-size: 3rem;
-    margin-bottom: 15px;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    font-weight: 800;
-    text-shadow: 2px 2px 8px rgba(0,0,0,0.4);
-    position: relative;
-    display: inline-block;
-    animation: fadeInDown 1s ease;
+    font-size: 3rem; /* Taille de police */
+    margin-bottom: 15px; /* Marge inférieure */
+    text-transform: uppercase; /* Texte en majuscules */
+    letter-spacing: 2px; /* Espacement des lettres */
+    font-weight: 800; /* Poids de police */
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.4); /* Ombre du texte */
+    position: relative; /* Position relative */
+    display: inline-block; /* Affichage en ligne */
+    animation: fadeInDown 1s ease; /* Animation d'apparition */
 }
 
+/* Animation d'apparition du titre */
 @keyframes fadeInDown {
-    from { opacity: 0; transform: translateY(-20px); }
-    to { opacity: 1; transform: translateY(0); }
+    from { opacity: 0; transform: translateY(-20px); } /* Début */
+    to { opacity: 1; transform: translateY(0); } /* Fin */
 }
 
+/* Pseudo-élément pour la ligne sous le titre */
 .hero h1::after {
-    content: "";
-    position: absolute;
-    bottom: -12px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 100px;
-    height: 5px;
-    background: linear-gradient(90deg, var(--maroc-red), var(--gold), var(--maroc-green));
-    border-radius: 3px;
+    content: ""; /* Contenu vide */
+    position: absolute; /* Position absolue */
+    bottom: -12px; /* Position sous le texte */
+    left: 50%; /* Centrage horizontal */
+    transform: translateX(-50%); /* Centrage précis */
+    width: 100px; /* Largeur */
+    height: 5px; /* Hauteur */
+    background: linear-gradient(90deg, var(--maroc-red), var(--gold), var(--maroc-green)); /* Dégradé */
+    border-radius: 3px; /* Coins arrondis */
 }
 
+/* Styles pour le sous-titre */
 .hero p {
-    font-size: 1.25rem;
-    max-width: 700px;
-    margin: 25px auto 0;
-    font-weight: 300;
-    opacity: 0.95;
-    animation: fadeIn 1.5s ease;
+    font-size: 1.25rem; /* Taille de police */
+    max-width: 700px; /* Largeur maximale */
+    margin: 25px auto 0; /* Marge externe */
+    font-weight: 300; /* Poids de police */
+    opacity: 0.95; /* Légère transparence */
+    animation: fadeIn 1.5s ease; /* Animation d'apparition */
 }
 
+/* Animation d'apparition du sous-titre */
 @keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
+    from { opacity: 0; } /* Début */
+    to { opacity: 1; } /* Fin */
 }
 
+/* Styles pour le badge de date */
 .date-badge {
-    background: linear-gradient(135deg, var(--gold), #e9c46a);
-    color: var(--dark-gray);
-    padding: 8px 20px;
-    border-radius: 30px;
-    font-weight: 600;
-    display: inline-block;
-    margin: 15px 0 0;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
-    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: linear-gradient(135deg, var(--gold), #e9c46a); /* Dégradé de fond */
+    color: var(--dark-gray); /* Couleur du texte */
+    padding: 8px 20px; /* Espacement interne */
+    border-radius: 30px; /* Coins arrondis */
+    font-weight: 600; /* Poids de police */
+    display: inline-block; /* Affichage en ligne */
+    margin: 15px 0 0; /* Marge externe */
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2); /* Ombre portée */
+    border: 1px solid rgba(255, 255, 255, 0.3); /* Bordure */
 }
 
+/* Animation du badge au survol */
 .date-badge:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 20px rgba(212, 175, 55, 0.5);
+    transform: translateY(-3px); /* Déplacement vers le haut */
+    box-shadow: 0 8px 20px rgba(212, 175, 55, 0.5); /* Ombre plus prononcée */
 }
 
-/* Page Title */
+/* Styles pour le titre de la page */
 .page-title {
-    background-color: var(--maroc-green);
-    color: white;
-    padding: 30px 0;
-    text-align: center;
-    margin-bottom: 40px;
-    position: relative;
-    overflow: hidden;
-    background-image: linear-gradient(135deg, var(--maroc-green), #004d29);
+    background-color: var(--maroc-green); /* Couleur de fond */
+    color: white; /* Couleur du texte */
+    padding: 30px 0; /* Espacement interne */
+    text-align: center; /* Alignement du texte */
+    margin-bottom: 40px; /* Marge inférieure */
+    position: relative; /* Position relative */
+    overflow: hidden; /* Masquer le débordement */
+    background-image: linear-gradient(135deg, var(--maroc-green), #004d29); /* Dégradé de fond */
 }
 
+/* Pseudo-élément pour le motif de fond */
 .page-title::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M54.627,0.393 L59.270,5.036 L34.270,30.036 L54.627,50.393 L50.984,54.036 L26.984,30.036 L50.984,6.036 L46.341,1.393 L17.341,30.393 L29.627,42.679 L25.984,46.321 L0.984,21.321 L4.627,17.679 L21.984,35.036 L46.341,10.679 L41.698,6.036 L17.341,30.393 L13.698,26.750 L42.698,-2.250 L46.341,1.393 L21.984,25.750 L50.984,54.750 L47.341,58.393 L18.341,29.393 L9.270,38.464 L5.627,34.821 L18.341,22.107 L13.698,17.464 L18.341,12.821 L22.984,17.464 L42.698,-2.250 Z' fill='%23ffffff' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
-    opacity: 0.6;
+    content: ""; /* Contenu vide */
+    position: absolute; /* Position absolue */
+    top: 0; /* Alignement en haut */
+    left: 0; /* Alignement à gauche */
+    width: 100%; /* Pleine largeur */
+    height: 100%; /* Pleine hauteur */
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M54.627,0.393 L59.270,5.036 L34.270,30.036 L54.627,50.393 L50.984,54.036 L26.984,30.036 L50.984,6.036 L46.341,1.393 L17.341,30.393 L29.627,42.679 L25.984,46.321 L0.984,21.321 L4.627,17.679 L21.984,35.036 L46.341,10.679 L41.698,6.036 L17.341,30.393 L13.698,26.750 L42.698,-2.250 L46.341,1.393 L21.984,25.750 L50.984,54.750 L47.341,58.393 L18.341,29.393 L9.270,38.464 L5.627,34.821 L18.341,22.107 L13.698,17.464 L18.341,12.821 L22.984,17.464 L42.698,-2.250 Z' fill='%23ffffff' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E"); /* Motif SVG */
+    opacity: 0.6; /* Transparence */
 }
 
+/* Pseudo-élément pour la bordure inférieure */
 .page-title::after {
-    content: "";
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 10px;
-    background: repeating-linear-gradient(45deg,var(--maroc-red),var(--maroc-red) 15px,var(--gold) 15px,var(--gold) 30px);
+    content: ""; /* Contenu vide */
+    position: absolute; /* Position absolue */
+    bottom: 0; /* Alignement en bas */
+    left: 0; /* Alignement à gauche */
+    width: 100%; /* Pleine largeur */
+    height: 10px; /* Hauteur */
+    background: repeating-linear-gradient(45deg,var(--maroc-red),var(--maroc-red) 15px,var(--gold) 15px,var(--gold) 30px); /* Dégradé répétitif */
 }
 
+/* Styles pour le titre de section */
 .page-title h2 {
-    font-size: 1.8rem;
-    text-transform: uppercase;
-    letter-spacing: 3px;
-    font-weight: 700;
-    margin-bottom: 0;
-    position: relative;
-    display: inline-block;
-    padding-bottom: 10px;
+    font-size: 1.8rem; /* Taille de police */
+    text-transform: uppercase; /* Texte en majuscules */
+    letter-spacing: 3px; /* Espacement des lettres */
+    font-weight: 700; /* Poids de police */
+    margin-bottom: 0; /* Pas de marge inférieure */
+    position: relative; /* Position relative */
+    display: inline-block; /* Affichage en ligne */
+    padding-bottom: 10px; /* Espacement interne en bas */
 }
 
+/* Pseudo-élément pour l'étoile avant le titre */
 .page-title h2::before {
-    content: "★";
-    color: var(--gold);
-    position: absolute;
-    left: -30px;
-    top: 50%;
-    transform: translateY(-50%);
+    content: "★"; /* Caractère étoile */
+    color: var(--gold); /* Couleur */
+    position: absolute; /* Position absolue */
+    left: -30px; /* Position à gauche */
+    top: 50%; /* Centrage vertical */
+    transform: translateY(-50%); /* Centrage précis */
 }
 
+/* Pseudo-élément pour l'étoile après le titre */
 .page-title h2::after {
-    content: "★";
-    color: var(--gold);
-    position: absolute;
-    right: -30px;
-    top: 50%;
-    transform: translateY(-50%);
+    content: "★"; /* Caractère étoile */
+    color: var(--gold); /* Couleur */
+    position: absolute; /* Position absolue */
+    right: -30px; /* Position à droite */
+    top: 50%; /* Centrage vertical */
+    transform: translateY(-50%); /* Centrage précis */
 }
 
-/* Search Container */
+/* Styles pour le conteneur de recherche */
 .search-container {
-    margin-bottom: 40px;
-    margin-top: -20px;
-    position: relative;
-    z-index: 10;
+    margin-bottom: 40px; /* Marge inférieure */
+    margin-top: -20px; /* Marge supérieure négative */
+    position: relative; /* Position relative */
+    z-index: 10; /* Plan z */
 }
 
+/* Styles pour la boîte de recherche */
 .search-box {
-    position: relative;
-    display: flex;
-    align-items: center;
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
-    border-radius: 50px;
-    overflow: hidden;
-    transition: all 0.3s ease;
-    background: white;
-    border: 1px solid rgba(0, 0, 0, 0.08);
+    position: relative; /* Position relative */
+    display: flex; /* Disposition flex */
+    align-items: center; /* Centrer verticalement */
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1); /* Ombre portée */
+    border-radius: 50px; /* Coins arrondis */
+    overflow: hidden; /* Masquer le débordement */
+    transition: all 0.3s ease; /* Animation de transition */
+    background: white; /* Fond blanc */
+    border: 1px solid rgba(0, 0, 0, 0.08); /* Bordure */
 }
 
+/* Styles quand la boîte de recherche est focus */
 .search-box:focus-within {
-    box-shadow: 0 5px 10px var(--maroc-green);
-    transform: translateY(-2px);
+    box-shadow: 0 5px 10px var(--maroc-green); /* Ombre verte */
+    transform: translateY(-2px); /* Légère élévation */
 }
 
+/* Styles pour l'input de recherche */
 .search-box input {
-    border: none;
-    padding: 15px 25px;
-    font-size: 1rem;
-    color: var(--dark-gray);
-    font-weight: 400;
-    border-radius: 50px;
-    background: transparent;
+    border: none; /* Pas de bordure */
+    padding: 15px 25px; /* Espacement interne */
+    font-size: 1rem; /* Taille de police */
+    color: var(--dark-gray); /* Couleur du texte */
+    font-weight: 400; /* Poids de police */
+    border-radius: 50px; /* Coins arrondis */
+    background: transparent; /* Fond transparent */
 }
 
+/* Styles pour l'input focus */
 .search-box input:focus {
-    outline: none;
-    box-shadow: none;
+    outline: none; /* Pas de contour */
+    box-shadow: none; /* Pas d'ombre */
 }
 
+/* Styles pour le placeholder */
 .search-box input::placeholder {
-    color: #aaa;
-    font-weight: 300;
+    color: #aaa; /* Couleur grise */
+    font-weight: 300; /* Poids de police */
 }
 
+/* Styles pour le bouton de recherche */
 .search-btn {
-    background: linear-gradient(135deg, var(--maroc-green), #004d29);
-    color: white;
-    border: none;
-    border-radius: 50px;
-    width: 50px;
-    height: 50px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    position: absolute;
-    right: 0;
-    top: 0;
-    transition: all 0.3s ease;
+    background: linear-gradient(135deg, var(--maroc-green), #004d29); /* Dégradé de fond */
+    color: white; /* Couleur du texte */
+    border: none; /* Pas de bordure */
+    border-radius: 50px; /* Coins arrondis */
+    width: 50px; /* Largeur fixe */
+    height: 50px; /* Hauteur fixe */
+    display: flex; /* Disposition flex */
+    align-items: center; /* Centrer verticalement */
+    justify-content: center; /* Centrer horizontalement */
+    cursor: pointer; /* Curseur pointer */
+    position: absolute; /* Position absolue */
+    right: 0; /* Alignement à droite */
+    top: 0; /* Alignement en haut */
+    transition: all 0.3s ease; /* Animation de transition */
 }
 
+/* Styles pour le bouton de recherche au survol */
 .search-btn:hover {
-    background: linear-gradient(135deg, var(--maroc-red), #a7171d);
+    background: linear-gradient(135deg, var(--maroc-red), #a7171d); /* Dégradé rouge */
 }
 
+/* Styles pour les résultats de recherche */
 .search-results {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    width: 100%;
-    max-height: 300px;
-    overflow-y: auto;
-    background: white;
-    border-radius: 10px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
-    z-index: 1000;
-    margin-top: 10px;
-    display: none;
+    position: absolute; /* Position absolue */
+    top: 100%; /* Position sous la boîte */
+    left: 0; /* Alignement à gauche */
+    width: 100%; /* Pleine largeur */
+    max-height: 300px; /* Hauteur maximale */
+    overflow-y: auto; /* Défilement vertical */
+    background: white; /* Fond blanc */
+    border-radius: 10px; /* Coins arrondis */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15); /* Ombre portée */
+    z-index: 1000; /* Plan z élevé */
+    margin-top: 10px; /* Marge supérieure */
+    display: none; /* Masqué par défaut */
 }
 
+/* Styles pour un item de résultat */
 .search-result-item {
-    display: flex;
-    align-items: center;
-    padding: 12px 20px;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    border-bottom: 1px solid #f0f0f0;
+    display: flex; /* Disposition flex */
+    align-items: center; /* Centrer verticalement */
+    padding: 12px 20px; /* Espacement interne */
+    cursor: pointer; /* Curseur pointer */
+    transition: all 0.3s ease; /* Animation de transition */
+    border-bottom: 1px solid #f0f0f0; /* Bordure inférieure */
 }
 
+/* Pas de bordure pour le dernier item */
 .search-result-item:last-child {
-    border-bottom: none;
+    border-bottom: none; /* Pas de bordure */
 }
 
+/* Styles au survol d'un item */
 .search-result-item:hover {
-    background-color: var(--light-beige);
+    background-color: var(--light-beige); /* Fond beige */
 }
 
+/* Styles pour le drapeau dans les résultats */
 .search-result-flag {
-    width: 40px;
-    height: 30px;
-    object-fit: cover;
-    border-radius: 4px;
-    margin-right: 15px;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    width: 40px; /* Largeur fixe */
+    height: 30px; /* Hauteur fixe */
+    object-fit: cover; /* Ajustement de l'image */
+    border-radius: 4px; /* Coins arrondis */
+    margin-right: 15px; /* Marge à droite */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Ombre légère */
 }
 
+/* Styles pour le nom dans les résultats */
 .search-result-name {
-    font-weight: 600;
-    color: var(--dark-gray);
+    font-weight: 600; /* Poids de police */
+    color: var(--dark-gray); /* Couleur du texte */
 }
 
+/* Styles pour le groupe dans les résultats */
 .search-result-group {
-    margin-left: auto;
-    font-size: 0.8rem;
-    background-color: var(--maroc-green);
-    color: white;
-    padding: 3px 10px;
-    border-radius: 20px;
+    margin-left: auto; /* Marge automatique à gauche */
+    font-size: 0.8rem; /* Taille de police */
+    background-color: var(--maroc-green); /* Fond vert */
+    color: white; /* Couleur du texte */
+    padding: 3px 10px; /* Espacement interne */
+    border-radius: 20px; /* Coins arrondis */
 }
 
+/* Styles pour aucun résultat */
 .no-results {
-    padding: 15px;
-    text-align: center;
-    color: #666;
+    padding: 15px; /* Espacement interne */
+    text-align: center; /* Alignement du texte */
+    color: #666; /* Couleur du texte */
 }
 
-/* Navigation Pills */
+/* Styles pour les onglets de navigation */
 .nav-pills {
-    background-color: var(--light-gray);
-    border-radius: 50px;
-    padding: 8px;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
-    display: inline-flex;
-    margin-bottom: 30px !important;
-    margin-left: 20px;
-    flex-wrap: wrap;
-    justify-content: center;
+    background-color: var(--light-gray); /* Fond gris clair */
+    border-radius: 50px; /* Coins arrondis */
+    padding: 8px; /* Espacement interne */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1); /* Ombre portée */
+    display: inline-flex; /* Disposition flex en ligne */
+    margin-bottom: 30px !important; /* Marge inférieure */
+    margin-left: 20px; /* Marge à gauche */
+    flex-wrap: wrap; /* Retour à la ligne */
+    justify-content: center; /* Centrer horizontalement */
 }
 
+/* Styles pour les liens des onglets */
 .nav-pills .nav-link {
-    border-radius: 30px;
-    padding: 14px 28px;
-    font-weight: 600;
-    color: var(--dark-gray);
-    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-    margin: 5px;
-    position: relative;
-    overflow: hidden;
-    z-index: 1;
+    border-radius: 30px; /* Coins arrondis */
+    padding: 14px 28px; /* Espacement interne */
+    font-weight: 600; /* Poids de police */
+    color: var(--dark-gray); /* Couleur du texte */
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); /* Animation de transition */
+    margin: 5px; /* Marge externe */
+    position: relative; /* Position relative */
+    overflow: hidden; /* Masquer le débordement */
+    z-index: 1; /* Plan z */
 }
 
+/* Pseudo-élément pour l'effet de fond */
 .nav-pills .nav-link:before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 0%;
-    height: 100%;
-    background-color: rgba(0, 98, 51, 0.08);
-    z-index: -1;
-    transition: width 0.3s ease;
+    content: ''; /* Contenu vide */
+    position: absolute; /* Position absolue */
+    top: 0; /* Alignement en haut */
+    left: 0; /* Alignement à gauche */
+    width: 0%; /* Largeur initiale nulle */
+    height: 100%; /* Pleine hauteur */
+    background-color: rgba(0, 98, 51, 0.08); /* Fond semi-transparent */
+    z-index: -1; /* Plan z en dessous */
+    transition: width 0.3s ease; /* Animation de la largeur */
 }
 
+/* Styles pour les liens au survol */
 .nav-pills .nav-link:hover {
-    transform: translateY(-3px);
-    color: var(--maroc-green);
+    transform: translateY(-3px); /* Légère élévation */
+    color: var(--maroc-green); /* Couleur verte */
 }
 
+/* Animation du pseudo-élément au survol */
 .nav-pills .nav-link:hover:before {
-    width: 100%;
+    width: 100%; /* Pleine largeur */
 }
 
+/* Styles pour le lien actif */
 .nav-pills .nav-link.active {
-    background: linear-gradient(135deg, var(--maroc-green));
-    color: white;
-    box-shadow: 0 5px 15px rgba(0, 98, 51, 0.3);
-    font-weight: 700;
+    background: linear-gradient(135deg, var(--maroc-green)); /* Dégradé de fond */
+    color: white; /* Couleur du texte */
+    box-shadow: 0 5px 15px rgba(0, 98, 51, 0.3); /* Ombre portée */
+    font-weight: 700; /* Poids de police */
 }
 
-/* News Cards */
+/* Styles pour les cartes d'actualités */
 .news-card {
-    background-color: white;
-    border-radius: 15px;
-    overflow: hidden;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-    transition: all 0.3s ease;
-    margin-bottom: 25px;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
+    background-color: white; /* Fond blanc */
+    border-radius: 15px; /* Coins arrondis */
+    overflow: hidden; /* Masquer le débordement */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1); /* Ombre portée */
+    transition: all 0.3s ease; /* Animation de transition */
+    margin-bottom: 25px; /* Marge inférieure */
+    height: 100%; /* Pleine hauteur */
+    display: flex; /* Disposition flex */
+    flex-direction: column; /* Direction colonne */
 }
 
+/* Styles pour les cartes au survol */
 .news-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    transform: translateY(-5px); /* Légère élévation */
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15); /* Ombre plus prononcée */
 }
 
+/* Styles pour l'image des cartes */
 .news-card-img {
-    width: 100%;
-    height: 220px;
-    object-fit: cover;
-    border-bottom: 3px solid var(--maroc-green);
+    width: 100%; /* Pleine largeur */
+    height: 220px; /* Hauteur fixe */
+    object-fit: cover; /* Ajustement de l'image */
+    border-bottom: 3px solid var(--maroc-green); /* Bordure inférieure */
 }
 
+/* Styles pour le corps des cartes */
 .news-card-body {
-    padding: 20px;
-    flex-grow: 1;
-    display: flex;
-    flex-direction: column;
+    padding: 20px; /* Espacement interne */
+    flex-grow: 1; /* Croissance flexible */
+    display: flex; /* Disposition flex */
+    flex-direction: column; /* Direction colonne */
 }
 
+/* Styles pour la catégorie dans les cartes */
 .news-card-category {
-    display: inline-block;
-    background-color: var(--maroc-green);
-    color: white;
-    padding: 4px 12px;
-    border-radius: 20px;
-    font-size: 0.75rem;
-    font-weight: 600;
-    margin-bottom: 10px;
-    text-transform: uppercase;
-    letter-spacing: 1px;
+    display: inline-block; /* Affichage en ligne */
+    background-color: var(--maroc-green); /* Fond vert */
+    color: white; /* Couleur du texte */
+    padding: 4px 12px; /* Espacement interne */
+    border-radius: 20px; /* Coins arrondis */
+    font-size: 0.75rem; /* Taille de police */
+    font-weight: 600; /* Poids de police */
+    margin-bottom: 10px; /* Marge inférieure */
+    text-transform: uppercase; /* Texte en majuscules */
+    letter-spacing: 1px; /* Espacement des lettres */
 }
 
+/* Styles pour le titre des cartes */
 .news-card-title {
-    font-size: 1.1rem;
-    font-weight: 700;
-    margin-bottom: 10px;
-    color: var(--dark-gray);
-    flex-grow: 1;
+    font-size: 1.1rem; /* Taille de police */
+    font-weight: 700; /* Poids de police */
+    margin-bottom: 10px; /* Marge inférieure */
+    color: var(--dark-gray); /* Couleur du texte */
+    flex-grow: 1; /* Croissance flexible */
 }
 
+/* Styles pour l'extrait des cartes */
 .news-card-excerpt {
-    color: #666;
-    font-size: 0.9rem;
-    margin-bottom: 15px;
+    color: #666; /* Couleur du texte */
+    font-size: 0.9rem; /* Taille de police */
+    margin-bottom: 15px; /* Marge inférieure */
 }
 
+/* Styles pour le pied des cartes */
 .news-card-footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding-top: 15px;
-    border-top: 1px solid #eee;
-    margin-top: auto;
+    display: flex; /* Disposition flex */
+    justify-content: space-between; /* Espacement entre les éléments */
+    align-items: center; /* Centrer verticalement */
+    padding-top: 15px; /* Espacement interne en haut */
+    border-top: 1px solid #eee; /* Bordure supérieure */
+    margin-top: auto; /* Marge automatique en haut */
 }
 
+/* Styles pour la date dans les cartes */
 .news-card-date {
-    font-size: 0.8rem;
-    color: #888;
+    font-size: 0.8rem; /* Taille de police */
+    color: #888; /* Couleur du texte */
 }
 
+/* Styles pour le lien "Lire plus" */
 .news-card-read-more {
-    color: var(--maroc-green);
-    font-weight: 600;
-    font-size: 0.9rem;
-    text-decoration: none;
-    transition: color 0.3s ease;
+    color: var(--maroc-green); /* Couleur verte */
+    font-weight: 600; /* Poids de police */
+    font-size: 0.9rem; /* Taille de police */
+    text-decoration: none; /* Pas de soulignement */
+    transition: color 0.3s ease; /* Animation de la couleur */
 }
 
+/* Styles pour le lien "Lire plus" au survol */
 .news-card-read-more:hover {
-    color: var(--maroc-red);
+    color: var(--maroc-red); /* Couleur rouge */
 }
 
-/* News Details */
+/* Styles pour le conteneur des détails (masqué par défaut) */
 .news-details-hidden {
-    display: none !important;
+    display: none !important; /* Masqué */
 }
 
+/* Styles pour le conteneur des détails */
 #news-details-container {
-    opacity: 0;
-    height: 0;
-    overflow: hidden;
-    transition: opacity 0.3s ease;
+    opacity: 0; /* Transparence totale */
+    height: 0; /* Hauteur nulle */
+    overflow: hidden; /* Masquer le débordement */
+    transition: opacity 0.3s ease; /* Animation de l'opacité */
 }
 
+/* Cache le conteneur de navigation quand les détails sont visibles */
 #news-details-container[style*="display: block"] ~ #categories-nav-container {
     display: none;
 }
 
+/* Styles quand les détails sont visibles */
 #news-details-container.visible {
-    opacity: 1;
-    height: auto;
-    display: block !important;
+    opacity: 1; /* Opacité totale */
+    height: auto; /* Hauteur automatique */
+    display: block !important; /* Affichage en bloc (important) */
 }
 
+/* Styles pour le contenu des détails */
 .news-details-content {
-    background-color: white;
-    border-radius: 15px;
-    padding: 30px;
-    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+    background-color: white; /* Fond blanc */
+    border-radius: 15px; /* Coins arrondis */
+    padding: 30px; /* Espacement intérieur */
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1); /* Ombre portée */
 }
 
+/* Styles pour le titre des détails */
 .news-details-title {
-    font-size: 2rem;
-    font-weight: 700;
-    color: var(--maroc-green);
-    margin-bottom: 20px;
+    font-size: 2rem; /* Taille de police */
+    font-weight: 700; /* Gras */
+    color: var(--maroc-green); /* Couleur verte marocaine */
+    margin-bottom: 20px; /* Marge basse */
 }
 
+/* Styles pour les métadonnées (catégorie et date) */
 .news-details-meta {
-    display: flex;
-    align-items: center;
-    margin-bottom: 25px;
-    padding-bottom: 15px;
-    border-bottom: 1px solid #eee;
+    display: flex; /* Disposition flexible */
+    align-items: center; /* Centrage vertical */
+    margin-bottom: 25px; /* Marge basse */
+    padding-bottom: 15px; /* Espacement bas */
+    border-bottom: 1px solid #eee; /* Bordure basse */
 }
 
+/* Styles pour la catégorie dans les métadonnées */
 .news-details-category {
-    background-color: var(--maroc-green);
-    color: white;
-    padding: 5px 15px;
-    border-radius: 20px;
-    font-size: 0.8rem;
-    font-weight: 600;
-    margin-right: 15px;
+    background-color: var(--maroc-green); /* Fond vert */
+    color: white; /* Texte blanc */
+    padding: 5px 15px; /* Espacement intérieur */
+    border-radius: 20px; /* Coins arrondis */
+    font-size: 0.8rem; /* Taille police */
+    font-weight: 600; /* Demi-gras */
+    margin-right: 15px; /* Marge droite */
 }
 
+/* Styles pour la date dans les métadonnées */
 .news-details-date {
-    color: #888;
-    font-size: 0.9rem;
+    color: #888; /* Couleur grise */
+    font-size: 0.9rem; /* Taille police */
 }
 
+/* Styles pour l'image des détails */
 .news-details-image {
-    width: 100%;
-    height: 550px;
-    object-fit: cover;
-    border-radius: 10px;
-    margin-bottom: 25px;
+    width: 100%; /* Pleine largeur */
+    height: 550px; /* Hauteur fixe */
+    object-fit: cover; /* Ajustement de l'image */
+    border-radius: 10px; /* Coins arrondis */
+    margin-bottom: 25px; /* Marge basse */
 }
 
+/* Styles pour le texte des détails */
 .news-details-text {
-    font-size: 1rem;
-    line-height: 1.8;
-    color: #444;
+    font-size: 1rem; /* Taille police */
+    line-height: 1.8; /* Hauteur de ligne */
+    color: #444; /* Couleur texte */
 }
 
+/* Styles pour les paragraphes dans le texte */
 .news-details-text p {
-    margin-bottom: 20px;
+    margin-bottom: 20px; /* Marge basse */
 }
 
-/* Pagination */
+/* Styles pour la pagination */
 .pagination .page-link {
-    color: var(--maroc-green);
-    border: 1px solid #ddd;
-    margin: 0 5px;
-    border-radius: 50% !important;
-    width: 40px;
-    height: 40px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    color: var(--maroc-green); /* Couleur verte */
+    border: 1px solid #ddd; /* Bordure */
+    margin: 0 5px; /* Marge horizontale */
+    border-radius: 50% !important; /* Coins arrondis (cercle) */
+    width: 40px; /* Largeur fixe */
+    height: 40px; /* Hauteur fixe */
+    display: flex; /* Disposition flexible */
+    align-items: center; /* Centrage vertical */
+    justify-content: center; /* Centrage horizontal */
 }
 
+/* Styles pour l'élément actif de la pagination */
 .pagination .page-item.active .page-link {
-    background-color: var(--maroc-green);
-    border-color: var(--maroc-green);
-    color: white;
+    background-color: var(--maroc-green); /* Fond vert */
+    border-color: var(--maroc-green); /* Bordure verte */
+    color: white; /* Texte blanc */
 }
 
+/* Styles au survol des liens de pagination */
 .pagination .page-link:hover {
-    background-color: var(--light-beige);
+    background-color: var(--light-beige); /* Fond beige clair */
 }
 
-/* Footer (same as teams-groups.css) */
+/* Styles pour le pied de page */
 .footer {
-    background-color: var(--maroc-green);
-    color: white;
-    padding: 40px 0 20px;
-    margin-top: 60px;
-    position: relative;
+    background-color: var(--maroc-green); /* Fond vert marocain */
+    color: white; /* Texte en blanc */
+    padding: 40px 0 20px; /* Espacement intérieur */
+    margin-top: 60px; /* Marge haute */
+    position: relative; /* Position relative pour les éléments absolus enfants */
 }
 
+/* Pseudo-élément pour le motif décoratif avant le footer */
 .footer::before {
-    content: "";
-    position: absolute;
-    top: -10px;
-    left: 0;
-    width: 100%;
-    height: 20px;
-    background: url('https://www.svgrepo.com/show/532888/morocco-pattern.svg') repeat-x;
-    background-size: contain;
-    opacity: 0.8;
-    transform: rotate(180deg);
+    content: ""; /* Contenu vide obligatoire pour les pseudo-éléments */
+    position: absolute; /* Position absolue par rapport au footer */
+    top: -10px; /* Positionné 10px au-dessus du footer */
+    left: 0; /* Aligné à gauche */
+    width: 100%; /* Pleine largeur */
+    height: 20px; /* Hauteur fixe */
+    background: url('https://www.svgrepo.com/show/532888/morocco-pattern.svg') repeat-x; /* Motif répété horizontalement */
+    background-size: contain; /* Ajuste la taille du motif */
+    opacity: 0.8; /* Légère transparence */
+    transform: rotate(180deg); /* Rotation à 180 degrés */
 }
 
+/* Styles pour le logo dans le footer */
 .footer-logo {
-    max-width: 150px;
-    margin-bottom: 20px;
+    max-width: 150px; /* Largeur maximale */
+    margin-bottom: 20px; /* Marge basse */
 }
 
+/* Styles pour les icônes des réseaux sociaux */
 .social-icons a {
-    color: white;
-    font-size: 1.5rem;
-    margin-right: 15px;
-    transition: color 0.3s ease;
+    color: white; /* Couleur blanche */
+    font-size: 1.5rem; /* Taille des icônes */
+    margin-right: 15px; /* Espacement entre icônes */
+    transition: color 0.3s ease; /* Transition douce pour le changement de couleur */
 }
 
+/* Effet au survol des icônes sociales */
 .social-icons a:hover {
-    color: var(--gold);
+    color: var(--gold); /* Change en or au survol */
 }
 
+/* Styles pour les liens du footer */
 .footer-links a {
-    color: white;
-    text-decoration: none;
-    display: block;
-    margin-bottom: 10px;
-    transition: color 0.3s ease;
+    color: white; /* Texte blanc */
+    text-decoration: none; /* Pas de soulignement */
+    display: block; /* Affichage en bloc */
+    margin-bottom: 10px; /* Espacement entre liens */
+    transition: color 0.3s ease; /* Transition douce */
 }
 
+/* Effet au survol des liens */
 .footer-links a:hover {
-    color: var(--gold);
-    text-decoration: underline;
+    color: var(--gold); /* Change en or */
+    text-decoration: underline; /* Soulignement au survol */
 }
 
+/* Styles pour la section copyright */
 .copyright {
-    border-top: 1px solid rgba(255, 255, 255, 0.2);
-    padding-top: 20px;
-    margin-top: 30px;
-    text-align: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.2); /* Bordure supérieure semi-transparente */
+    padding-top: 20px; /* Espacement intérieur haut */
+    margin-top: 30px; /* Marge haute */
+    text-align: center; /* Centrage du texte */
 }
 
-/* Responsive Styles */
+/* Styles Responsive */
+/* Pour les écrans jusqu'à 992px de large */
 @media (max-width: 992px) {
+    /* Adaptation de l'en-tête */
     header {
-        height: auto;
-        min-height: 250px;
+        height: auto; /* Hauteur automatique */
+        min-height: 250px; /* Hauteur minimale */
     }
-    
+    /* Réduction de la taille du titre principal */
     .hero h1 {
         font-size: 2.5rem;
     }
-    
+    /* Adaptation du sous-titre */
     .hero p {
         font-size: 1.1rem;
-        padding: 0 15px;
+        padding: 0 15px; /* Ajout de padding latéral */
     }
-    
+    /* Réduction de la hauteur des images des cartes */
     .news-card-img {
         height: 180px;
     }
-    
+    /* Réduction de la hauteur de l'image des détails */
     .news-details-image {
         height: 300px;
     }
 }
 
+/* Pour les écrans jusqu'à 768px de large */
 @media (max-width: 768px) {
+    /* Adaptation des onglets de navigation */
     .nav-pills {
-        padding: 5px;
-        border-radius: 30px;
+        padding: 5px; /* Réduction du padding */
+        border-radius: 30px; /* Coins arrondis */
     }
-    
+    /* Adaptation des liens des onglets */
     .nav-pills .nav-link {
-        padding: 8px 15px;
-        font-size: 0.85rem;
-        margin: 3px;
+        padding: 8px 15px; /* Padding réduit */
+        font-size: 0.85rem; /* Taille de police réduite */
+        margin: 3px; /* Marge réduite */
     }
-    
+    /* Adaptation de la boîte de recherche */
     .search-box input {
-        padding: 12px 20px;
-        font-size: 0.9rem;
+        padding: 12px 20px; /* Padding réduit */
+        font-size: 0.9rem; /* Taille de police réduite */
     }
-    
+    /* Adaptation du bouton de recherche */
     .search-btn {
-        width: 45px;
-        height: 45px;
+        width: 45px; /* Largeur réduite */
+        height: 45px; /* Hauteur réduite */
     }
-    
+    /* Réduction du titre des détails */
     .news-details-title {
         font-size: 1.5rem;
     }
-    
+    /* Réduction de l'image des détails */
     .news-details-image {
         height: 250px;
     }
 }
 
+/* Pour les écrans jusqu'à 576px de large (mobile) */
 @media (max-width: 576px) {
+    /* Adaptation de l'en-tête */
     header {
-        min-height: 200px;
+        min-height: 200px; /* Hauteur minimale réduite */
     }
-    
+    /* Réduction supplémentaire du titre principal */
     .hero h1 {
         font-size: 1.8rem;
     }
-    
+    /* Adaptation du sous-titre */
     .hero p {
         font-size: 0.9rem;
     }
-    
+    /* Adaptation du badge de date */
     .date-badge {
-        padding: 6px 15px;
-        font-size: 0.9rem;
+        padding: 6px 15px; /* Padding réduit */
+        font-size: 0.9rem; /* Taille de police réduite */
     }
-    
+    /* Adaptation des onglets de navigation */
     .nav-pills {
-        flex-direction: row;
-        flex-wrap: wrap;
-        justify-content: center;
-        border-radius: 20px;
+        flex-direction: row; /* Direction horizontale */
+        flex-wrap: wrap; /* Retour à la ligne si besoin */
+        justify-content: center; /* Centrage horizontal */
+        border-radius: 20px; /* Coins arrondis */
     }
-    
+    /* Adaptation des liens des onglets */
     .nav-pills .nav-link {
-        padding: 6px 12px;
-        font-size: 0.8rem;
-        margin: 2px;
+        padding: 6px 12px; /* Padding réduit */
+        font-size: 0.8rem; /* Taille de police réduite */
+        margin: 2px; /* Marge réduite */
     }
-    
+    /* Adaptation des images des cartes */
     .news-card-img {
         height: 200px;
     }
-    
+    /* Réduction supplémentaire du titre des détails */
     .news-details-title {
         font-size: 1.3rem;
     }
-    
+    /* Réduction supplémentaire de l'image des détails */
     .news-details-image {
         height: 200px;
     }
-    
+    /* Adaptation du footer */
     .footer {
-        text-align: center;
+        text-align: center; /* Centrage du texte */
     }
-    
+    /* Centrage des icônes sociales */
     .social-icons {
-        justify-content: center;
-        margin-bottom: 20px;
+        justify-content: center; /* Centrage horizontal */
+        margin-bottom: 20px; /* Marge basse */
     }
-    
+    /* Marge haute pour les titres dans le footer */
     .footer h5 {
         margin-top: 20px;
     }
