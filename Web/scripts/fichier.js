@@ -1,7 +1,10 @@
 // Countdown Timer
 function updateCountdown() {
+    // Définit la date de fin comme le 21 décembre 2025 à 20h00
     const endDate = new Date("December 21, 2025 20:00:00").getTime();
+    // Obtient la date actuelle en millisecondes
     const now = new Date().getTime();
+    //Calcule la différence entre la date de fin et maintenant
     const distance = endDate - now;
 
     // Calculs du temps restant
@@ -81,12 +84,14 @@ window.addEventListener('scroll', animateOnScroll);
 // Smooth scrolling pour les ancres
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function(e) {
+         // Empêche le comportement par défaut du lien
         e.preventDefault();
         
         const targetId = this.getAttribute('href');
         if (targetId === '#') return;
-        
+        // Sélectionne l'élément cible
         const targetElement = document.querySelector(targetId);
+        // Si l'élément cible existe
         if (targetElement) {
             window.scrollTo({
                 top: targetElement.offsetTop - 70,

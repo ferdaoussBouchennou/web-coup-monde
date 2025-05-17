@@ -2,62 +2,82 @@
 <html lang="fr">
   <head>
     <meta charset="UTF-8" />
+    <!-- adapte le site aux écrans mobiles -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Titre de la page affiché dans l'onglet du navigateur -->
     <title>CAN 2025 - Accueil</title>
+    <!-- Bootstrap CSS - Importation du framework CSS Bootstrap depuis CDN -->
     <link
       href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
       rel="stylesheet"
     />
+    <!-- Font Awesome - Importation de la bibliothèque d'icônes Font Awesome -->
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
     />
+    <!--Polices personnalisées,`Poppins` (pour les titres) et `Montserrat` (pour le corps) chargées depuis les serveurs Google-->
     <link
       href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;700&display=swap"
       rel="stylesheet"
     />
+    <!-- Lien vers la feuille de style personnalisée -->
     <link href="styles/style.css" rel="stylesheet" />
+    <!-- Lien vers le JavaScript de Bootstrap -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Lien vers le JavaScript personnalisé -->
     <script src="scripts/fichier.js" defer></script>
   </head>
   <body>
-    <!-- Navigation Bar -->
+    <!-- Navigation Bar section -->
+    <!-- Barre de navigation Bootstrap sombre et fixée en haut -->
     <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+      <!-- Conteneur  pour centrer le contenu -->
       <div class="container">
+        <!-- Logo et nom du site avec lien vers la page d'accueil -->
         <a class="navbar-brand" href="#">
-          <img  src="images/logo_can.png" alt="Logo CAF" height="50"  />
+          <img src="images/logo_can.png" alt="Logo CAF" height="50" />
           CAN 2025
         </a>
+        <!-- Bouton qui apparaît sur les petits écrans -->
         <button
           class="navbar-toggler"
           type="button"
           data-bs-toggle="collapse"
           data-bs-target="#navbarNav"
         >
+          <!-- Icône du bouton -->
           <span class="navbar-toggler-icon"></span>
         </button>
+        <!-- Contenu de la navigation qui se collapse sur mobile -->
         <div class="collapse navbar-collapse" id="navbarNav">
+          <!-- Liste des liens de navigation alignés à droite -->
           <ul class="navbar-nav ms-auto">
+            <!-- Lien vers la page d'accueil avec icône de maison -->
             <li class="nav-item">
               <a class="nav-link active" href="home.html"
                 ><i class="fas fa-home me-1"></i> Accueil</a
               >
             </li>
+            <!-- Lien vers la page des équipes avec icône d'utilisateurs -->
             <li class="nav-item">
               <a class="nav-link" href="teams-groups.html"
                 ><i class="fas fa-users me-1"></i> Équipes</a
               >
             </li>
+            <!-- Lien vers la page d'actualités avec icône de journal -->
             <li class="nav-item">
               <a class="nav-link" href="news.html"
                 ><i class="fas fa-newspaper me-1"></i> Actualités</a
               >
             </li>
+            <!-- Lien vers la page des stades avec icône de stade -->
             <li class="nav-item">
               <a class="nav-link" href="venues.html"
                 ><i class="fas fa-stadium me-1"></i> Stades</a
               >
             </li>
+            <!-- Lien vers la page des billets avec icône de ticket -->
             <li class="nav-item">
               <a class="nav-link" href="tickets.html"
                 ><i class="fas fa-ticket-alt me-1"></i> Billets</a
@@ -68,36 +88,55 @@
       </div>
     </nav>
 
-      <!-- Hero Section -->
+    <!-- Hero Section -->
+    <!-- En-tête de la page avec section héro -->
     <header>
+      <!-- Élément pour créer un effet de superposition sur l'image d'arrière-plan -->
       <div class="overlay"></div>
+      <!-- Conteneur Bootstrap -->
       <div class="container">
+        <!-- Conteneur pour le contenu de la section héro -->
         <div class="hero">
+          <!-- Titre principal de la page -->
           <h1>Coupe d'Afrique des Nations 2025</h1>
+          <!-- Paragraphe descriptif de l'événement -->
           <p>
             La 35ème édition de la CAN se déroulera au Maroc du 21 décembre 2025
             au 18 janvier 2026
           </p>
+          <!-- Badge affichant les dates de l'événement -->
           <div class="date-badge">21 décembre 2025 - 18 janvier 2026</div>
 
           <!-- Countdown Timer -->
+          <!-- Conteneur pour le compte à rebours -->
           <div class="countdown-container">
+            <!-- Titre du compte à rebours -->
             <h3>Temps restant avant le coup d'envoi:</h3>
+            <!-- Conteneur des éléments du compte à rebours -->
             <div class="countdown">
+              <!-- Élément pour les jours -->
               <div class="countdown-item">
                 <span id="days">00</span>
+                <!-- Libellé pour les jours -->
                 <div class="countdown-label">Jours</div>
               </div>
+              <!-- Élément pour les heures -->
               <div class="countdown-item">
+                <!-- Affichage des heures, sera mis à jour par JavaScript -->
                 <span id="hours">00</span>
+                <!-- Libellé pour les heures -->
                 <div class="countdown-label">Heures</div>
               </div>
+              <!-- Libellé pour les minutes -->
               <div class="countdown-item">
                 <span id="minutes">00</span>
+                <!-- Libellé pour les minutes -->
                 <div class="countdown-label">Minutes</div>
               </div>
+              <!-- Élément pour les secondes -->
               <div class="countdown-item">
                 <span id="seconds">00</span>
+                <!-- Libellé pour les secondes -->
                 <div class="countdown-label">Secondes</div>
               </div>
             </div>
@@ -108,12 +147,16 @@
 
     <!-- Welcome Section -->
     <section class="welcome-section">
+      <!-- Conteneur Bootstrap -->
       <div class="container">
         <div class="row">
+          <!-- Colonne centrée avec texte centré -->
           <div class="col-lg-8 mx-auto text-center">
+            <!-- Titre de la section -->
             <h2 class="section-title">
               Bienvenue sur le site officiel de la CAN 2025
             </h2>
+            <!-- Premier paragraphe de bienvenue -->
             <p class="welcome-text">
               La Coupe d'Afrique des Nations 2025, organisée par le Maroc,
               promet d'être un événement footballistique inoubliable. 24 équipes
@@ -123,6 +166,7 @@
               Rejoignez-nous pour célébrer la passion du football et soutenir
               votre équipe favorite dans cette compétition prestigieuse.
             </p>
+            <!-- Second paragraphe de bienvenue -->
             <p class="welcome-text">
               Le Maroc, pays hôte, mettra tout en œuvre pour offrir une
               organisation exemplaire et une ambiance festive dans ses stades
@@ -135,18 +179,28 @@
     </section>
 
     <!-- History Section -->
+    <!-- Section sur l'historique de la CAN -->
     <section class="history-section">
       <div class="container">
+        <!-- Titre centré de la section -->
         <h2 class="section-title text-center">Historique de la CAN</h2>
+        <!-- Conteneur pour la chronologie -->
         <div class="history-timeline">
           <!-- Timeline Item 1 -->
+          <!-- Premier élément de la chronologie -->
           <div class="timeline-item">
+            <!-- Wrapper pour le contenu de l'élément -->
             <div class="timeline-content-wrapper">
+              <!-- Conteneur pour l'image de l'élément -->
               <div class="timeline-img">
+                <!-- Image de la CAN 1957 -->
                 <img src="images/can_1957.jpg" alt="CAN 1957" />
               </div>
+              <!-- Conteneur pour le texte de l'élément -->
               <div class="timeline-content">
+                <!-- Titre de l'élément -->
                 <h3>1957 - Première édition</h3>
+                <!-- Description de l'événement -->
                 <p>
                   La première CAN a eu lieu au Soudan avec seulement 3 équipes
                   participantes. L'Égypte remporte le trophée en battant
@@ -157,13 +211,20 @@
           </div>
 
           <!-- Timeline Item 2 -->
+          <!-- Deuxième élément de la chronologie -->
           <div class="timeline-item">
+            <!-- Wrapper pour le contenu de l'élément -->
             <div class="timeline-content-wrapper">
+              <!-- Conteneur pour l'image de l'élément -->
               <div class="timeline-img">
+                <!-- Image de la CAN 1963 -->
                 <img src="images/can_1963.jpg" alt="CAN 1963" />
               </div>
+              <!-- Conteneur pour le texte de l'élément -->
               <div class="timeline-content">
+                <!-- Titre de l'élément -->
                 <h3>1963 - Expansion du tournoi</h3>
+                <!-- Description de l'événement -->
                 <p>
                   Le Ghana accueille la 4ème édition avec 6 équipes. Le pays
                   hôte remporte son premier titre, marquant le début de sa
@@ -174,13 +235,19 @@
           </div>
 
           <!-- Timeline Item 3 -->
+          <!-- Troisième élément de la chronologie -->
           <div class="timeline-item">
             <div class="timeline-content-wrapper">
+              <!-- Conteneur pour l'image de l'élément -->
               <div class="timeline-img">
+                <!-- Image de la CAN 1976 -->
                 <img src="images/can_176.jpg" alt="CAN 1976" />
               </div>
+              <!-- Conteneur pour le texte de l'élément -->
               <div class="timeline-content">
+                <!-- Titre de l'élément -->
                 <h3>1976 - Victoire du Maroc</h3>
+                <!-- Description de l'événement -->
                 <p>
                   Le Maroc remporte son seul titre à ce jour lors de la CAN 1976
                   en Éthiopie, avec une équipe emmenée par Ahmed Faras, meilleur
@@ -189,15 +256,21 @@
               </div>
             </div>
           </div>
-
           <!-- Timeline Item 4 -->
+          <!-- Quatrième élément de la chronologie -->
           <div class="timeline-item">
+            <!-- Wrapper pour le contenu de l'élément -->
             <div class="timeline-content-wrapper">
+              <!-- Conteneur pour l'image de l'élément -->
               <div class="timeline-img">
+                <!-- Image de la CAN 1992 -->
                 <img src="images/can_1992.jpg" alt="CAN 1992" />
               </div>
+              <!-- Conteneur pour le texte de l'élément -->
               <div class="timeline-content">
+                <!-- Titre de l'élément -->
                 <h3>1992 - Première victoire ivoirienne</h3>
+                <!-- Description de l'événement -->
                 <p>
                   La Côte d'Ivoire remporte son premier titre au Sénégal après
                   une finale légendaire contre le Ghana, remportée 11-10 aux
@@ -208,13 +281,20 @@
           </div>
 
           <!-- Timeline Item 5 -->
+          <!-- Cinquième élément de la chronologie -->
           <div class="timeline-item">
+            <!-- Wrapper pour le contenu de l'élément -->
             <div class="timeline-content-wrapper">
+              <!-- Conteneur pour l'image de l'élément -->
               <div class="timeline-img">
+                <!-- Image de la CAN 2010 -->
                 <img src="images/can_2010.avif" alt="CAN 2010" />
               </div>
+              <!-- Conteneur pour le texte de l'élément -->
               <div class="timeline-content">
+                <!-- Titre de l'élément -->
                 <h3>2010 - Triplé égyptien</h3>
+                <!-- Description de l'événement -->
                 <p>
                   L'Égypte réalise un triplé historique en remportant trois
                   éditions consécutives (2006, 2008, 2010), établissant un
@@ -225,13 +305,20 @@
           </div>
 
           <!-- Timeline Item 6 -->
+          <!-- Sixième élément de la chronologie -->
           <div class="timeline-item">
+            <!-- Wrapper pour le contenu de l'élément -->
             <div class="timeline-content-wrapper">
+              <!-- Conteneur pour l'image de l'élément -->
               <div class="timeline-img">
+                <!-- Image de la CAN 2021 -->
                 <img src="images/can_2021.jpg" alt="CAN 2021" />
               </div>
+              <!-- Conteneur pour le texte de l'élément -->
               <div class="timeline-content">
+                <!-- Titre de l'élément -->
                 <h3>2021 - Premier titre sénégalais</h3>
+                <!-- Description de l'événement -->
                 <p>
                   Le Sénégal remporte enfin son premier titre après plusieurs
                   finales perdues, battant l'Égypte aux tirs au but au Cameroun.
@@ -245,49 +332,76 @@
 
     <!-- Footer -->
     <footer class="footer">
+      <!-- Conteneur Bootstrap -->
       <div class="container">
+        <!-- Ligne Bootstrap avec espacement vertical entre les éléments -->
         <div class="row gy-4">
+          <!-- Première colonne du footer -->
           <div class="col-lg-4 col-md-6 text-center text-lg-start">
+            <!-- Logo dans le footer -->
             <img
-             src="images/logo_can.png" alt="Logo CAN 2025"
+              src="images/logo_can.png"
+              alt="Logo CAN 2025"
               class="footer-logo"
             />
+            <!-- Texte sous le logo -->
             <p>Coupe d'Afrique des Nations 2025</p>
+            <!-- Conteneur des icônes sociales avec flexbox -->
             <div
               class="social-icons d-flex justify-content-center justify-content-lg-start"
             >
+              <!-- Icône Facebook -->
               <a href="#"><i class="fab fa-facebook"></i></a>
+              <!-- Icône Twitter -->
               <a href="#"><i class="fab fa-twitter"></i></a>
+              <!-- Icône Instagram -->
               <a href="#"><i class="fab fa-instagram"></i></a>
+              <!-- Icône YouTube -->
               <a href="#"><i class="fab fa-youtube"></i></a>
             </div>
           </div>
+          <!-- Deuxième colonne du footer -->
           <div class="col-lg-4 col-md-6">
+            <!-- Titre de la section -->
             <h5>Liens Rapides</h5>
+            <!-- Conteneur pour les liens -->
             <div class="footer-links">
+              <!-- Lien vers la page d'accueil -->
               <a href="home.html">Accueil</a>
+              <!-- Lien vers la page des équipes -->
               <a href="teams-groups.html">Équipes</a>
+              <!-- Lien vers la page d'actualités -->
               <a href="news.html">Actualités</a>
+              <!-- Lien vers la page des stades -->
               <a href="teams-groups.html">Stades</a>
+              <!-- Lien vers la page des billets -->
               <a href="tickets.html">Billets</a>
             </div>
           </div>
+          <!-- Troisième colonne du footer -->
           <div class="col-lg-4 col-md-12">
+            <!-- Titre de la section -->
             <h5>Contact</h5>
+            <!-- Conteneur pour les informations de contact -->
             <div class="footer-links">
+              <!-- Adresse email avec icône d'enveloppe -->
               <a href="#"
                 ><i class="fas fa-envelope me-2"></i> info@can2025.ma</a
               >
+              <!-- Numéro de téléphone avec icône de téléphone -->
               <a href="#"
                 ><i class="fas fa-phone me-2"></i> +212 5 22 22 22 22</a
               >
+              <!-- Adresse avec icône de localisation -->
               <a href="#"
                 ><i class="fas fa-map-marker-alt me-2"></i> Rabat, Maroc</a
               >
             </div>
           </div>
         </div>
+        <!-- Section des droits d'auteur -->
         <div class="copyright">
+          <!-- Texte de copyright -->
           <p>
             &copy; 2025 Coupe d'Afrique des Nations - Maroc. Tous droits
             réservés.

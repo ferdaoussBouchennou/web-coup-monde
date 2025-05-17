@@ -1,4 +1,4 @@
-/* Variables de couleurs */
+/* Définition des variables de couleurs principales du site avec des valeurs hexadécimales */
 :root {
     --maroc-red: #c1272d;
     --maroc-green: #006233;
@@ -8,25 +8,25 @@
     --light-gray: #f5f5f5;
 }
 
-/* Styles de base */
+/* Styles de base pour l'ensemble du document */
 body {
-    font-family: 'Poppins', sans-serif;
-    color: var(--dark-gray);
-    background-color: var(--light-beige);
-    overflow-x: hidden;
-    position: relative;
+    font-family: 'Poppins', sans-serif; /* Définition de la police principale */
+    color: var(--dark-gray); /* Couleur du texte en gris foncé */
+    background-color: var(--light-beige); /* Couleur d'arrière-plan en beige clair */
+    overflow-x: hidden;/* Cache le défilement horizontal */
+    position: relative;/* Position relative pour les éléments enfants */
     padding-top: 70px; /* Pour compenser la navbar fixe */
 }
 
 /* Navigation Bar */
 .navbar {
-    background: linear-gradient(135deg, var(--maroc-green));
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-    transition: all 0.3s ease;
+    background: linear-gradient(135deg, var(--maroc-green)); /* Dégradé de couleur verte marocaine */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); /* Ombre légère sous la barre de navigation */
+    transition: all 0.3s ease;  /* Transition douce pour tous les changements */
     padding: 0; /* Enlève le padding vertical */
     height: 70px; /* Hauteur fixe */
-    display: flex;
-    align-items: center;
+    display: flex;  /* Utilise flexbox pour l'alignement */
+    align-items: center;  /* Centre les éléments verticalement */
 }
 
 /* .navbar.scrolled {
@@ -36,187 +36,188 @@ body {
 } */
 
 .navbar-brand {
-    font-weight: 700;
-    font-size: 1.5rem;
-    display: flex;
-    align-items: center;
+    font-weight: 700; /* Épaisseur de la police pour le logo textuel */
+    font-size: 1.5rem;  /* Taille de la police pour le logo textuel */
+    display: flex; /* Utilise flexbox pour l'alignement */
+    align-items: center;  /* Centre les éléments verticalement */
 }
 
 .navbar-brand img {
         max-height: 60px; /* Taille du logo sans dépasser */
-        height: auto;
-        width: auto;
+        height: auto; /* Hauteur automatique pour garder les proportions */
+        width: auto; /* Largeur automatique */
     }
 
 .nav-link {
-    font-weight: 500;
-    padding: 8px 15px;
+    font-weight: 500; /* Épaisseur moyenne de la police pour les liens */
+    padding: 8px 15px; /* Espacement interne des liens */
     margin: 0 5px;
-    border-radius: 5px;
+    border-radius: 5px; /* Coins arrondis des liens */
     transition: all 0.3s ease;
-    position: relative;
+    position: relative; /* Position relative pour l'effet de soulignement */
 }
 
 .nav-link:hover, .nav-link.active {
-    background-color: rgba(255, 255, 255, 0.2);
+    background-color: rgba(255, 255, 255, 0.2); /* Fond légèrement blanc au survol ou lien actif */
 }
 
 .nav-link.active {
-    font-weight: 600;
+    font-weight: 600; /* Épaisseur plus forte pour le lien actif */
 }
 
 
 .nav-link::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 0;
-    height: 2px;
-    background-color: var(--gold);
-    transition: width 0.3s ease;
+    content: ''; /* Contenu vide pour l'élément pseudo */
+    position: absolute;  /* Position absolue par rapport au lien */
+    bottom: 0;  /* Positionné en bas du lien */
+    left: 50%;  /* Centré horizontalement */
+    transform: translateX(-50%); /* Ajustement pour un centrage parfait */
+    width: 0; /* Largeur initiale de 0 */
+    height: 2px; /* Hauteur de la ligne de soulignement */
+    background-color: var(--gold); /* Couleur dorée pour le soulignement */
+    transition: width 0.3s ease;  /* Transition douce pour l'animation de largeur */
 }
 
 .nav-link:hover::after, .nav-link.active::after {
-    width: 70%;
+    width: 70%; /* Élargissement au survol ou lien actif */
 }
 
 /* Header Section */
 header {
-    background: linear-gradient(135deg, var(--maroc-green), var(--maroc-red));
-    color: white;
+    background: linear-gradient(135deg, var(--maroc-green), var(--maroc-red)); /* Dégradé des couleurs marocaines */
+    color: white; /* Texte en blanc */
     position: relative;
-    overflow: hidden;
-    border-bottom: 5px solid var(--gold);
+    overflow: hidden; /* Cache tout débordement */
+    border-bottom: 5px solid var(--gold);  /* Bordure dorée en bas */
     box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
     height: 100vh;
     min-height: 600px;
     display: flex;
-    align-items: center;
+    align-items: center; /* Centre verticalement le contenu */
 }
 
 header .overlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
+    position: absolute; /* Position absolue dans le header */
+    top: 0; /* Aligné en haut */
+    left: 0; /* Aligné à gauche */
+    width: 100%; /* Occupe toute la largeur */
+    height: 100%; /* Occupe toute la hauteur */
+    /* Image de fond du Maroc */
     background-image: url('https://images.unsplash.com/photo-1522778119026-d647f0596c20?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8bW9yb2Njb3xlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&w=1400&q=80');
-    background-size: cover;
+    background-size: cover; /* L'image couvre tout l'espace */
     background-position: center;
-    opacity: 0.2;
-    z-index: 1;
-    animation: zoomBg 30s infinite alternate;
+    opacity: 0.2; /* Transparence de l'image */
+    z-index: 1; /* Niveau de superposition */
+    animation: zoomBg 30s infinite alternate; /* Animation de zoom infinie */
 }
 
 @keyframes zoomBg {
-    0% { transform: scale(1); }
-    100% { transform: scale(1.1); }
+    0% { transform: scale(1); } /* État initial de l'animation: taille normale */
+    100% { transform: scale(1.1); } /* État final de l'animation: zoom à 110% */
 }
 
 .hero {
-    padding: 60px 0;
+    padding: 60px 0; /* Espacement vertical */
     text-align: center;
     position: relative;
-    z-index: 2;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+    z-index: 2; /* Niveau de superposition au-dessus du fond */
+    display: flex;  /* Utilise flexbox */
+    flex-direction: column; /* Les éléments sont disposés en colonne */
+    align-items: center; /* Centrage horizontal */
     justify-content: center;
-    height: 100%;
+    height: 100%; /* Occupe toute la hauteur disponible */
 }
 
 .hero h1 {
-    font-size: 3.5rem;
-    margin-bottom: 15px;
-    text-transform: uppercase;
+    font-size: 3.5rem; /* Taille de la police pour le titre */
+    margin-bottom: 15px;  /* Marge en bas du titre */
+    text-transform: uppercase;  /* Texte en majuscules */
     letter-spacing: 2px;
-    font-weight: 800;
-    text-shadow: 2px 2px 8px rgba(0,0,0,0.4);
+    font-weight: 800; /* Épaisseur très forte de la police */
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.4); /* Ombre du texte pour meilleure lisibilité */
     position: relative;
     display: inline-block;
-    animation: fadeInDown 1s ease;
+    animation: fadeInDown 1s ease; /* Animation d'apparition */
 }
 
 @keyframes fadeInDown {
-    from { opacity: 0; transform: translateY(-20px); }
-    to { opacity: 1; transform: translateY(0); }
+    from { opacity: 0; transform: translateY(-20px); } /* État initial: invisible et décalé vers le haut */
+    to { opacity: 1; transform: translateY(0); } /* État final: visible et à sa position normale */
 }
 
 .hero h1::after {
     content: "";
     position: absolute;
-    bottom: -12px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 100px;
-    height: 5px;
-    background: linear-gradient(90deg, var(--maroc-red), var(--gold), var(--maroc-green));
-    border-radius: 3px;
+    bottom: -12px; /* Positionné 12px sous le titre */
+    left: 50%;  /* Centré horizontalement */
+    transform: translateX(-50%); /* Ajustement pour un centrage parfait */
+    width: 100px; /* Largeur de la ligne */
+    height: 5px; /* Hauteur de la ligne */
+    background: linear-gradient(90deg, var(--maroc-red), var(--gold), var(--maroc-green)); /* Dégradé aux couleurs marocaines */
+    border-radius: 3px; /* Coins légèrement arrondis */
 }
 
 .hero p {
-    font-size: 1.5rem;
-    max-width: 800px;
+    font-size: 1.5rem;  /* Taille de la police pour le sous-titre */
+    max-width: 800px; /* Largeur maximale pour une meilleure lisibilité */
     margin: 25px auto 0;
-    font-weight: 300;
+    font-weight: 300;/* Police légère */
     opacity: 0.95;
-    animation: fadeIn 1.5s ease;
+    animation: fadeIn 1.5s ease;  /* Animation d'apparition progressive */
 }
 
 @keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
+    from { opacity: 0; } /* État initial: invisible */
+    to { opacity: 1; }  /* État final: visible */
 }
 
 .date-badge {
-    background: linear-gradient(135deg, var(--gold), #e9c46a);
+    background: linear-gradient(135deg, var(--gold), #e9c46a); /* Dégradé doré */
     color: var(--dark-gray);
-    padding: 10px 25px;
-    border-radius: 30px;
-    font-weight: 600;
-    display: inline-block;
-    margin: 25px 0 0;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+    padding: 10px 25px;/* Espacement interne */
+    border-radius: 30px; /* Coins très arrondis pour effet badge */
+    font-weight: 600; /* Affichage en ligne avec propriétés de bloc */
+    display: inline-block; /* Marge en haut */
+    margin: 25px 0 0;  /* Ombre portée */
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2); /* Bordure légère */
     border: 1px solid rgba(255, 255, 255, 0.3);
     font-size: 1.1rem;
     animation: fadeInUp 1s ease;
 }
 
 .date-badge:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 20px rgba(212, 175, 55, 0.5);
+    transform: translateY(-3px);/* Léger déplacement vers le haut au survol */
+    box-shadow: 0 8px 20px rgba(212, 175, 55, 0.5);  /* Ombre plus prononcée au survol */
 }
 
 @keyframes fadeInUp {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
+    from { opacity: 0; transform: translateY(20px); }  /* État initial: invisible et décalé vers le bas */
+    to { opacity: 1; transform: translateY(0); }  /* État final: visible et à sa position normale */
 }
 
 /* Countdown Timer */
 .countdown-container {
-    margin-top: 40px;
-    animation: fadeIn 2s ease;
+    margin-top: 40px; /* Marge en haut */
+    animation: fadeIn 2s ease;  /* Animation d'apparition progressive */
 }
 
 .countdown-container h3 {
-    font-size: 1.5rem;
-    margin-bottom: 20px;
-    font-weight: 500;
+    font-size: 1.5rem;  /* Taille de la police pour le titre */
+    margin-bottom: 20px; /* Marge en bas */
+    font-weight: 500; /* Épaisseur moyenne de la police */
     text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
 }
 
 .countdown {
-    display: flex;
+    display: flex;  /* Utilise flexbox */
     justify-content: center;
-    gap: 20px;
-    flex-wrap: wrap;
+    gap: 20px; /* Espacement entre les éléments */
+    flex-wrap: wrap; /* Permet le retour à la ligne */
 }
 
 .countdown-item {
-    background: rgba(255, 255, 255, 0.15);
-    backdrop-filter: blur(5px);
+    background: rgba(255, 255, 255, 0.15); /* Fond blanc légèrement transparent */
+    backdrop-filter: blur(5px); /* Effet de flou pour le fond */
     border-radius: 10px;
     padding: 15px 20px;
     min-width: 100px;
@@ -226,323 +227,323 @@ header .overlay {
 }
 
 .countdown-item span {
-    font-size: 2.5rem;
-    font-weight: 700;
-    display: block;
-    color: white;
-    line-height: 1;
+    font-size: 2.5rem; /* Taille de la police pour les chiffres */
+    font-weight: 700; /* Police très grasse */
+    display: block; /* Affichage en bloc */
+    color: white; /* Couleur blanche */
+    line-height: 1; /* Hauteur de ligne normale */
 }
 
 .countdown-label {
-    font-size: 0.9rem;
-    margin-top: 5px;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    opacity: 0.8;
+    font-size: 0.9rem;  /* Taille de police pour les étiquettes */
+    margin-top: 5px; /* Marge en haut */
+    text-transform: uppercase; /* Texte en majuscules */
+    letter-spacing: 1px; /* Espacement entre les lettres */
+    opacity: 0.8;  /* Légère transparence */
 }
 
 /* Welcome Section */
 .welcome-section {
-    padding: 80px 0;
-    background-color: white;
+    padding: 80px 0; /* Espacement vertical */
+    background-color: white; /* Fond blanc */
     position: relative;
 }
 
 .section-title {
-    font-size: 2.2rem;
+    font-size: 2.2rem; /* Taille de la police pour les titres de section */
     margin-bottom: 40px;
-    position: relative;
-    display: inline-block;
-    color: var(--maroc-green);
+    position: relative; /* Position relative pour la ligne décorative */
+    display: inline-block; /* Affichage en ligne avec propriétés de bloc */
+    color: var(--maroc-green);  /* Couleur verte marocaine */
 }
 
 .section-title::after {
-    content: "";
-    position: absolute;
-    bottom: -10px;
-    left: 50%;
-    transform: translateX(-50%);
+    content: ""; /* Contenu vide pour l'élément pseudo */
+    position: absolute; /* Position absolue par rapport au titre */
+    bottom: -10px; /* Positionné 10px sous le titre */
+    left: 50%; /* Centré horizontalement */
+    transform: translateX(-50%);  /* Ajustement pour un centrage parfait */
     width: 80px;
     height: 4px;
     background: linear-gradient(90deg, var(--maroc-red), var(--gold));
-    border-radius: 2px;
+    border-radius: 2px; /* Coins légèrement arrondis */
 }
 
 .welcome-text {
-    font-size: 1.1rem;
-    line-height: 1.8;
-    margin-bottom: 20px;
-    color: var(--dark-gray);
+    font-size: 1.1rem; /* Taille de la police pour le texte */
+    line-height: 1.8; /* Hauteur de ligne pour améliorer la lisibilité */
+    margin-bottom: 20px;  /* Marge en bas */
+    color: var(--dark-gray);  /* Couleur gris foncé */ 
 }
 
 /* History Section */
 .history-section {
-    padding: 80px 0;
-    background-color: var(--light-beige);
+    padding: 80px 0; /* Espacement vertical */
+    background-color: var(--light-beige);  /* Fond beige clair */
   }
   
   .history-timeline {
-    position: relative;
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 40px 0;
+    position: relative; /* Position relative pour la ligne de temps */
+    max-width: 1200px; /* Largeur maximale */
+    margin: 0 auto; /* Marge automatique pour centrage */
+    padding: 40px 0; /* Espacement vertical */
   }
   
   .timeline-item {
-    margin-bottom: 50px;
-    position: relative;
+    margin-bottom: 50px; /* Marge en bas entre les éléments */
+    position: relative; /* Position relative */
   }
   
   .timeline-content-wrapper {
     display: flex;
     align-items: center;
-    gap: 30px;
-    background-color: white;
-    border-radius: 10px;
+    gap: 30px; /* Espacement entre image et texte */
+    background-color: white; /* Fond blanc */
+    border-radius: 10px; /* Coins arrondis */
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-    overflow: hidden;
-    transition: all 0.3s ease;
+    overflow: hidden; /* Cache tout débordement */
+    transition: all 0.3s ease;  /* Transition douce */
   }
   
   .timeline-content-wrapper:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    transform: translateY(-5px); /* Déplacement vers le haut au survol */
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15); /* Ombre plus prononcée au survol */
   }
   
   .timeline-img {
-    flex: 0 0 40%;
-    max-width: 40%;
-    overflow: hidden;
+    flex: 0 0 40%; /* Occupe 40% fixe de l'espace */
+    max-width: 40%;  /* Largeur maximale de 40% */
+    overflow: hidden;  /* Cache tout débordement */
   }
   
   .timeline-img img {
-    width: 100%;
+    width: 100%; /* Occupe toute la largeur disponible */
     height: auto;
     display: block;
-    transition: transform 0.5s ease;
+    transition: transform 0.5s ease;  /* Transition douce pour l'effet zoom */
   }
   
   .timeline-item:hover .timeline-img img {
-    transform: scale(1.05);
+    transform: scale(1.05);  /* Léger zoom de l'image au survol */
   }
   
   .timeline-content {
-    flex: 1;
-    padding: 30px;
+    flex: 1; /* Occupe l'espace restant */
+    padding: 30px; /* Espacement interne */
   }
   
   .timeline-content h3 {
-    color: var(--maroc-green);
-    margin-bottom: 15px;
-    font-size: 1.4rem;
+    color: var(--maroc-green); /* Couleur verte marocaine */
+    margin-bottom: 15px; /* Marge en bas */
+    font-size: 1.4rem; /* Taille de la police */
   }
   
   .timeline-content p {
-    line-height: 1.6;
-    color: var(--dark-gray);
+    line-height: 1.6; /* Hauteur de ligne */
+    color: var(--dark-gray); /* Couleur gris foncé */
   }
   
   /* Responsive Styles */
   @media (max-width: 768px) {
     .timeline-content-wrapper {
-      flex-direction: column;
+      flex-direction: column; /* Disposition en colonne sur mobile */
     }
     
     .timeline-img {
-      flex: 0 0 100%;
-      max-width: 100%;
+      flex: 0 0 100%; /* Occupe toute la largeur */
+      max-width: 100%; /* Largeur maximale de 100% */
     }
     
     .timeline-content {
-      padding: 20px;
+      padding: 20px; /* Réduction de l'espacement interne */
     }
   }
 
 /* Footer */
 .footer {
-    background-color: var(--maroc-green);
-    color: white;
-    padding: 60px 0 20px;
-    position: relative;
+    background-color: var(--maroc-green); /* Fond vert marocain */
+    color: white; /* Texte blanc */
+    padding: 60px 0 20px; /* Espacement vertical */
+    position: relative;  /* Position relative pour la décoration */
 }
 
 .footer::before {
-    content: "";
-    position: absolute;
-    top: -10px;
-    left: 0;
-    width: 100%;
+    content: ""; /* Contenu vide pour l'élément pseudo */
+    position: absolute; /* Position absolue */
+    top: -10px; /* Positionné 10px au-dessus du footer */
+    left: 0; /* Aligné à gauche */
+    width: 100%; /* Occupe toute la largeur */
     height: 20px;
-    background: url('https://www.svgrepo.com/show/532888/morocco-pattern.svg') repeat-x;
-    background-size: contain;
-    opacity: 0.8;
-    transform: rotate(180deg);
+    background: url('https://www.svgrepo.com/show/532888/morocco-pattern.svg') repeat-x; /* Motif marocain répété horizontalement */
+    background-size: contain;  /* Taille ajustée */
+    opacity: 0.8; /* Légère transparence */
+    transform: rotate(180deg); /* Rotation pour inverser le motif */
 }
 
 .footer-logo {
-    max-width: 150px;
-    margin-bottom: 20px;
+    max-width: 150px; /* Largeur maximale du logo */
+    margin-bottom: 20px;/* Marge en bas */
 }
 
 .social-icons a {
-    color: white;
-    font-size: 1.5rem;
-    margin-right: 15px;
-    transition: color 0.3s ease;
+    color: white; /* Couleur blanche pour les icônes */
+    font-size: 1.5rem; /* Taille des icônes */
+    margin-right: 15px; /* Marge à droite entre les icônes */
+    transition: color 0.3s ease; /* Transition douce pour la couleur */
 }
 
 .social-icons a:hover {
-    color: var(--gold);
+    color: var(--gold);  /* Couleur dorée au survol */
 }
 
 .footer-links a {
     color: white;
-    text-decoration: none;
-    display: block;
-    margin-bottom: 10px;
-    transition: color 0.3s ease;
+    text-decoration: none; /* Pas de soulignement */
+    display: block;/* Affichage en bloc */
+    margin-bottom: 10px; /* Marge en bas entre les liens */
+    transition: color 0.3s ease; /* Transition douce pour la couleur */
 }
 
 .footer-links a:hover {
-    color: var(--gold);
-    text-decoration: underline;
+    color: var(--gold); /* Couleur dorée au survol */
+    text-decoration: underline;  /* Soulignement au survol */
 }
 
 .copyright {
     border-top: 1px solid rgba(255, 255, 255, 0.2);
-    padding-top: 20px;
+    padding-top: 20px;  /* Espacement en haut */
     margin-top: 30px;
     text-align: center;
-    font-size: 0.9rem;
+    font-size: 0.9rem; /* Taille de police réduite */
 }
 
 /* Responsive Styles */
 @media (max-width: 992px) {
     .hero h1 {
-        font-size: 2.8rem;
+        font-size: 2.8rem; /* Réduction de la taille du titre */
     }
     
     .hero p {
-        font-size: 1.2rem;
+        font-size: 1.2rem; /* Réduction de la taille du sous-titre */
     }
     
     .timeline-item {
-        width: 100%;
-        padding-left: 70px;
-        padding-right: 25px;
+        width: 100%; /* Occupe toute la largeur */
+        padding-left: 70px;  /* Espacement à gauche */
+        padding-right: 25px; /* Espacement à droite */
     }
     
     .timeline-item::after {
-        left: 37px;
+        left: 37px; /* Ajustement de la position */
     }
     
     .timeline-item:nth-child(even) {
-        left: 0;
+        left: 0; /* Alignement à gauche pour les éléments pairs */
     }
 }
 
 @media (max-width: 768px) {
     .hero h1 {
-        font-size: 2.2rem;
+        font-size: 2.2rem; /* Réduction supplémentaire de la taille du titre */
     }
     
     .hero p {
-        font-size: 1rem;
+        font-size: 1rem; /* Réduction supplémentaire de la taille du sous-titre */
     }
     
     .date-badge {
-        font-size: 1rem;
-        padding: 8px 20px;
+        font-size: 1rem; /* Réduction de la taille du texte du badge */
+        padding: 8px 20px;   /* Réduction de l'espacement interne */
     }
     
     .countdown-item {
-        min-width: 80px;
-        padding: 10px 15px;
+        min-width: 80px;  /* Réduction de la largeur minimale */
+        padding: 10px 15px;  /* Réduction de l'espacement interne */
     }
     
     .countdown-item span {
-        font-size: 2rem;
+        font-size: 2rem;/* Réduction de la taille des chiffres */
     }
     
     .section-title {
-        font-size: 1.8rem;
+        font-size: 1.8rem;  /* Réduction de la taille des titres de section */
     }
     
     .welcome-text {
-        font-size: 1rem;
+        font-size: 1rem; /* Réduction de la taille du texte */
     }
     
     .history-timeline::after {
-        left: 31px;
+        left: 31px; /* Ajustement de la position */
     }
     
     .timeline-item {
-        padding-left: 70px;
-        padding-right: 25px;
+        padding-left: 70px; /* Espacement à gauche */
+        padding-right: 25px; /* Espacement à droite */
     }
     
     .timeline-item::after {
-        left: 37px;
+        left: 37px; /* Ajustement de la position */
     }
     
     .footer {
-        text-align: center;
-    }
+        text-align: center;   /* Centrage du texte dans le footer */
+    } 
     
     .social-icons {
-        justify-content: center;
-        margin-bottom: 20px;
+        justify-content: center;  /* Centrage des icônes sociales */
+        margin-bottom: 20px;/* Marge en bas */
     }
     
     .footer h5 {
-        margin-top: 20px;
+        margin-top: 20px;  /* Marge en haut pour les titres */
     }
 }
 
 @media (max-width: 576px) {
     body {
-        padding-top: 60px;
+        padding-top: 60px; /* Réduction de l'espace en haut */
     }
     
     .navbar-brand {
-        font-size: 1.2rem;
+        font-size: 1.2rem; /* Réduction de la taille du logo textuel */
     }
     
     .hero h1 {
-        font-size: 1.8rem;
+        font-size: 1.8rem; /* Réduction supplémentaire de la taille du titre */
     }
     
     .hero p {
-        font-size: 0.9rem;
+        font-size: 0.9rem; /* Réduction supplémentaire de la taille du sous-titre */
     }
     
     .date-badge {
-        font-size: 0.9rem;
-        padding: 6px 15px;
+        font-size: 0.9rem; /* Réduction supplémentaire de la taille du texte du badge */
+        padding: 6px 15px; /* Réduction supplémentaire de l'espacement interne */
     }
     
     .countdown {
-        gap: 10px;
+        gap: 10px; /* Réduction de l'espacement entre les éléments */
     }
     
     .countdown-item {
-        min-width: 70px;
-        padding: 8px 10px;
+        min-width: 70px;  /* Réduction supplémentaire de la largeur minimale */
+        padding: 8px 10px; /* Réduction supplémentaire de l'espacement interne */
     }
     
     .countdown-item span {
-        font-size: 1.5rem;
+        font-size: 1.5rem; /* Réduction supplémentaire de la taille des chiffres */
     }
     
     .countdown-label {
-        font-size: 0.7rem;
+        font-size: 0.7rem; /* Réduction de la taille des étiquettes */
     }
     
     .section-title {
-        font-size: 1.5rem;
+        font-size: 1.5rem; /* Réduction supplémentaire de la taille des titres de section */
     }
     
     .welcome-section, .history-section {
-        padding: 50px 0;
+        padding: 50px 0; /* Réduction de l'espacement vertical des sections */
     }
 }
