@@ -1,3 +1,4 @@
+// Déclaration d’un tableau contenant les informations sur plusieurs stades
 const stadiums = [
   {
     id: "casablanca",
@@ -80,6 +81,8 @@ const stadiums = [
   },
 ];
 
+// Fonction pour générer les onglets de navigation pour chaque stade
+
 function generateTabs() {
   const tabList = document.getElementById("venues-tab");
 
@@ -106,9 +109,11 @@ function generateTabs() {
   });
 }
 
+// Fonction pour générer le contenu affiché dans chaque onglet
 function generateTabContent() {
   const tabContent = document.getElementById("venues-tabContent");
 
+  // Parcours de chaque stade pour créer son contenu correspondant
   stadiums.forEach((stadium, index) => {
     const tabPane = document.createElement("div");
     tabPane.className =
@@ -117,6 +122,7 @@ function generateTabContent() {
     tabPane.setAttribute("role", "tabpanel");
     tabPane.setAttribute("aria-labelledby", `${stadium.id}-tab`);
 
+    // Contenu HTML à afficher dans chaque onglet
     tabPane.innerHTML = `
             <div class="row g-4">
               <!-- Left Column - Stadium Info -->

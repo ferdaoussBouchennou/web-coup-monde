@@ -1,11 +1,19 @@
+/* ========================== */
+/* Variables CSS globales    */
+/* ========================== */
+
 :root {
-  --maroc-red: #c1272d;
-  --maroc-green: #006233;
-  --gold: #d4af37;
-  --light-beige: #f8f6f0;
-  --dark-gray: #333333;
-  --light-gray: #f5f5f5;
+  --maroc-red: #c1272d; /* Rouge du drapeau marocain */
+  --maroc-green: #006233; /* Vert du drapeau marocain */
+  --gold: #d4af37; /* Or pour éléments de prestige */
+  --light-beige: #f8f6f0; /* Couleur de fond douce */
+  --dark-gray: #333333; /* Texte principal foncé */
+  --light-gray: #f5f5f5; /* Arrière-plan clair pour sections */
 }
+
+/* ========================== */
+/* Corps de la page          */
+/* ========================== */
 
 body {
   font-family: "Poppins", sans-serif;
@@ -15,65 +23,73 @@ body {
   overflow-x: hidden;
   position: relative;
   padding-top: 70px; /* Espace pour le contenu */
-
 }
+
+/* ========================== */
+/* Corps de la page          */
+/* ========================== */
+
 .navbar {
-    background: linear-gradient(135deg, var(--maroc-green));
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-    transition: all 0.3s ease;
-    padding: 0; /* Enlève le padding vertical */
-    height: 70px; /* Hauteur fixe */
-    display: flex;
-    align-items: center;
+  background: linear-gradient(135deg, var(--maroc-green));
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  padding: 0; /* Enlève le padding vertical */
+  height: 70px; /* Hauteur fixe */
+  display: flex;
+  align-items: center;
 }
-
 
 .navbar-brand {
-    font-weight: 700;
-    font-size: 1.5rem;
-    display: flex;
-    align-items: center;
+  font-weight: 700;
+  font-size: 1.5rem;
+  display: flex;
+  align-items: center;
 }
 
 .navbar-brand img {
-        max-height: 70px; /* Taille du logo sans dépasser */
-        height: auto;
-        width: auto;
-    }
-
-.nav-link {
-    font-weight: 500;
-    padding: 8px 15px;
-    margin: 0 5px;
-    border-radius: 5px;
-    transition: all 0.3s ease;
-    position: relative;
+  max-height: 70px; /* Taille du logo sans dépasser */
+  height: auto;
+  width: auto;
 }
 
-.nav-link:hover, .nav-link.active {
-    background-color: rgba(255, 255, 255, 0.2);
+.nav-link {
+  font-weight: 500;
+  padding: 8px 15px;
+  margin: 0 5px;
+  border-radius: 5px;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  background-color: rgba(255, 255, 255, 0.2);
 }
 
 .nav-link.active {
-    font-weight: 600;
+  font-weight: 600;
 }
-
 
 .nav-link::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 0;
-    height: 2px;
-    background-color: var(--gold);
-    transition: width 0.3s ease;
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 2px;
+  background-color: var(--gold);
+  transition: width 0.3s ease;
 }
 
-.nav-link:hover::after, .nav-link.active::after {
-    width: 70%;
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 70%;
 }
+
+/* ========================== */
+/* En-tête principal          */
+/* ========================== */
 
 header {
   background: linear-gradient(135deg, var(--maroc-green), var(--maroc-red));
@@ -99,6 +115,8 @@ header .overlay {
   animation: zoomBg 30s infinite alternate;
 }
 
+/* Animation de zoom */
+
 @keyframes zoomBg {
   0% {
     transform: scale(1);
@@ -107,6 +125,8 @@ header .overlay {
     transform: scale(1.1);
   }
 }
+
+/* Section Hero */
 
 .hero {
   padding: 60px 0;
@@ -380,6 +400,7 @@ header .overlay {
   object-fit: cover;
 }
 
+/* Section Information sur les stades */
 .info-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
