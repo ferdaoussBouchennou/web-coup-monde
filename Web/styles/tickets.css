@@ -8,225 +8,6 @@
     --dark-gray: #333333;        /* Dark text color */
     --light-gray: #f5f5f5;       /* Light gray for subtle backgrounds */
 }
-
-/* === Header Navigation === */
-/* Main navigation bar styling */
-.main-nav {
-    background-color: var(--maroc-green);
-    /* Complex background with SVG pattern and gradient */
-    background-image:
-        url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M54.627,0.393 L59.270,5.036 L34.270,30.036 L54.627,50.393 L50.984,54.036 L26.984,30.036 L50.984,6.036 L46.341,1.393 L17.341,30.393 L29.627,42.679 L25.984,46.321 L0.984,21.321 L4.627,17.679 L21.984,35.036 L46.341,10.679 L41.698,6.036 L17.341,30.393 L13.698,26.750 L42.698,-2.250 L46.341,1.393 L21.984,25.750 L50.984,54.750 L47.341,58.393 L18.341,29.393 L9.270,38.464 L5.627,34.821 L18.341,22.107 L13.698,17.464 L18.341,12.821 L22.984,17.464 L42.698,-2.250 Z' fill='%23ffffff' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E"),
-        linear-gradient(135deg, var(--maroc-green), #004d29);
-    background-repeat: repeat, no-repeat;
-    background-size: 60px 60px, cover;
-    border-bottom: 4px solid var(--gold);  /* Gold accent border */
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
-    position: fixed;  /* Fixed position for sticky nav */
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 1000;    /* Ensure nav stays on top */
-    padding: 22.5px 0;
-    height: auto;
-}
-
-/* Navbar container styling */
-.navbar {
-    background: linear-gradient(135deg, var(--maroc-green));
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-    transition: all 0.3s ease;
-    padding: 0;       /* Remove vertical padding */
-    height: 70px;     /* Fixed height */
-    display: flex;
-    align-items: center;
-}
-
-/* Brand/logo styling */
-.navbar-brand {
-    font-weight: 700;
-    font-size: 1.5rem;
-    display: flex;
-    align-items: center;
-}
-
-/* Logo image sizing */
-.navbar-brand img {
-    max-height: 70px; /* Prevent logo from being too tall */
-    height: auto;
-    width: auto;
-}
-
-/* Navigation link styling */
-.nav-link {
-    font-weight: 500;
-    padding: 8px 15px;
-    margin: 0 5px;
-    border-radius: 5px;
-    transition: all 0.3s ease;
-    position: relative;
-}
-
-/* Hover and active states for nav links */
-.nav-link:hover, .nav-link.active {
-    background-color: rgba(255, 255, 255, 0.2);
-}
-
-.nav-link.active {
-    font-weight: 600;
-}
-
-/* Animated underline effect for nav links */
-.nav-link::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 0;
-    height: 2px;
-    background-color: var(--gold);
-    transition: width 0.3s ease;
-}
-
-/* Show underline on hover/active */
-.nav-link:hover::after, .nav-link.active::after {
-    width: 70%;
-}
-
-/* Nav container layout */
-.nav-container {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0 2rem;
-    height: 100%;
-}
-
-/* Logo styling */
-.nav-logo {
-    height: 50px;
-}
-
-/* Logo text styling */
-.nav-logo-text {
-    font-size: 2rem;
-    font-weight: 800;
-    color: white;
-    letter-spacing: 2px;
-    text-decoration: none;
-    font-family: 'Poppins', sans-serif;
-    transition: color 0.3s;
-}
-
-/* Logo hover effect */
-.nav-logo-text:hover {
-    color: var(--gold);
-}
-
-/* Navigation links container */
-.nav-links {
-    display: flex;
-    gap: 2rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-}
-
-/* Navigation link items */
-.nav-links a {
-    color: white;
-    text-decoration: none;
-    font-weight: 500;
-    padding: 0.5rem 1rem;
-    border-radius: 5px;
-    transition: all 0.3s ease;
-    position: relative;
-}
-
-/* Underline effect for nav links */
-.nav-links a::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 0;
-    height: 2px;
-    background: var(--gold);
-    transition: width 0.3s ease;
-}
-
-/* Hover effects for nav links */
-.nav-links a:hover {
-    color: var(--gold);
-}
-
-.nav-links a:hover::after {
-    width: 80%;
-}
-
-.nav-links a.active {
-    color: var(--gold);
-}
-
-.nav-links a.active::after {
-    width: 80%;
-}
-
-/* Mobile menu button (hidden by default) */
-.mobile-menu-btn {
-    display: none;
-    background: none;
-    border: none;
-    font-size: 1.5rem;
-    color: white;
-    cursor: pointer;
-}
-
-/* Responsive styles for navigation */
-@media (max-width: 992px) {
-    /* Show mobile menu button on smaller screens */
-    .mobile-menu-btn {
-        display: block;
-    }
-
-    /* Convert nav links to vertical menu */
-    .nav-links {
-        display: none;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        right: 0;
-        background: linear-gradient(135deg, var(--maroc-green), #004d29);
-        flex-direction: column;
-        padding: 1rem;
-        gap: 1rem;
-        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
-    }
-
-    /* Show mobile menu when active */
-    .nav-links.active {
-        display: flex;
-    }
-
-    /* Adjust link padding for mobile */
-    .nav-links a {
-        display: block;
-        padding: 0.75rem 1rem;
-    }
-}
-
-/* Decorative border at the bottom of the nav */
-.main-nav::after {
-    content: "";
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 5px;
-    background: var(--gold);
-}
-
 /* === Base Styles === */
 /* Global body styling */
 body {
@@ -239,12 +20,68 @@ body {
     position: relative;
     padding-top: 70px; /* Space for fixed navigation */
 }
+/* Navigation Bar */
+.navbar {
+    background: linear-gradient(135deg, var(--maroc-green)); /* Dégradé de couleur verte marocaine */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); /* Ombre légère sous la barre de navigation */
+    transition: all 0.3s ease;  /* Transition douce pour tous les changements */
+    padding: 0; /* Enlève le padding vertical */
+    height: 70px; /* Hauteur fixe */
+    display: flex;  /* Utilise flexbox pour l'alignement */
+    align-items: center;  /* Centre les éléments verticalement */
+}
 
-/* Container styling */
-.container {
-    width: 100%;
-    padding-right: var(--bs-gutter-x, 0.75rem);
-    padding-left: var(--bs-gutter-x, 0.75rem);
+/* .navbar.scrolled {
+    padding: 10px 0;
+    background: rgba(0, 98, 51, 0.95);
+    backdrop-filter: blur(10px);
+} */
+
+.navbar-brand {
+    font-weight: 700; /* Épaisseur de la police pour le logo textuel */
+    font-size: 1.5rem;  /* Taille de la police pour le logo textuel */
+    display: flex; /* Utilise flexbox pour l'alignement */
+    align-items: center;  /* Centre les éléments verticalement */
+}
+
+.navbar-brand img {
+        max-height: 60px; /* Taille du logo sans dépasser */
+        height: auto; /* Hauteur automatique pour garder les proportions */
+        width: auto; /* Largeur automatique */
+    }
+
+.nav-link {
+    font-weight: 500; /* Épaisseur moyenne de la police pour les liens */
+    padding: 8px 15px; /* Espacement interne des liens */
+    margin: 0 5px;
+    border-radius: 5px; /* Coins arrondis des liens */
+    transition: all 0.3s ease;
+    position: relative; /* Position relative pour l'effet de soulignement */
+}
+
+.nav-link:hover, .nav-link.active {
+    background-color: rgba(255, 255, 255, 0.2); /* Fond légèrement blanc au survol ou lien actif */
+}
+
+.nav-link.active {
+    font-weight: 600; /* Épaisseur plus forte pour le lien actif */
+}
+
+
+.nav-link::after {
+    content: ''; /* Contenu vide pour l'élément pseudo */
+    position: absolute;  /* Position absolue par rapport au lien */
+    bottom: 0;  /* Positionné en bas du lien */
+    left: 50%;  /* Centré horizontalement */
+    transform: translateX(-50%); /* Ajustement pour un centrage parfait */
+    width: 0; /* Largeur initiale de 0 */
+    height: 2px; /* Hauteur de la ligne de soulignement */
+    background-color: var(--gold); /* Couleur dorée pour le soulignement */
+    transition: width 0.3s ease;  /* Transition douce pour l'animation de largeur */
+}
+
+.nav-link:hover::after, .nav-link.active::after {
+    width: 70%; /* Élargissement au survol ou lien actif */
 }
 
 /* === Header Styles === */
